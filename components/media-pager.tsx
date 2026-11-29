@@ -7,7 +7,7 @@ import { ChevronDown, ChevronUp } from "lucide-react";
 // from the media's white background, with the media blurred behind it
 const PILL =
     "rounded-full bg-[#f0f0f0]/70 backdrop-blur-[6px] text-[color-mix(in_srgb,var(--colour-bodytext)_60%,var(--colour-bodytext-light))]";
-const BUTTON = `${PILL} pointer-events-auto size-8 flex items-center justify-center cursor-pointer transition-[color,opacity] hover:text-[var(--colour-bodytext)] disabled:opacity-40 disabled:cursor-default disabled:hover:text-[color-mix(in_srgb,var(--colour-bodytext)_60%,var(--colour-bodytext-light))]`;
+const BUTTON = `${PILL} pointer-events-auto size-10 flex items-center justify-center cursor-pointer transition-[color,opacity] hover:text-[var(--colour-bodytext)] disabled:opacity-40 disabled:cursor-default disabled:hover:text-[color-mix(in_srgb,var(--colour-bodytext)_60%,var(--colour-bodytext-light))]`;
 
 // The pieces of media in the scroller, in order (marked with data-page)
 const pagesOf = (scroller: HTMLElement) => Array.from(scroller.querySelectorAll<HTMLElement>("[data-page]"));
@@ -67,20 +67,20 @@ export function MediaPager({
             className="pointer-events-none absolute z-10 left-5 top-1/2 -translate-y-1/2 flex flex-col items-center gap-2"
         >
             <button type="button" onClick={() => goTo(index - 1)} disabled={index === 0} aria-label="Previous media" className={BUTTON}>
-                <ChevronUp className="size-4" strokeWidth={2} />
+                <ChevronUp className="size-5" strokeWidth={2} />
             </button>
 
-            <div aria-hidden="true" className={`${PILL} w-8 py-4 flex flex-col items-center gap-1`}>
+            <div aria-hidden="true" className={`${PILL} w-10 py-5 flex flex-col items-center gap-1.5`}>
                 {Array.from({ length: count }, (_, i) => (
                     <div
                         key={i}
-                        className={`size-[3px] rounded-full transition-colors duration-300 ${i === index ? "bg-[#505050]" : "bg-[#d9d9d9]"}`}
+                        className={`size-1 rounded-full transition-colors duration-300 ${i === index ? "bg-[#505050]" : "bg-[#d9d9d9]"}`}
                     />
                 ))}
             </div>
 
             <button type="button" onClick={() => goTo(index + 1)} disabled={index >= last} aria-label="Next media" className={BUTTON}>
-                <ChevronDown className="size-4" strokeWidth={2} />
+                <ChevronDown className="size-5" strokeWidth={2} />
             </button>
         </div>
     );
