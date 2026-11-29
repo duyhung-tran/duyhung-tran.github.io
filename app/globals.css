@@ -163,20 +163,6 @@ html.no-motion [data-enter] {
   transform: none !important;
 }
 
-/* The project modal's scroll hint pill: the down arrow beside the mouse icon moves down
-   and back up on a loop, as a "scroll" hint */
-@keyframes scroll-arrow-bob {
-  0%, 100% { transform: translateY(-2px); }
-  50% { transform: translateY(2px); }
-}
-.scroll-arrow {
-  animation: scroll-arrow-bob 1.4s ease-in-out infinite;
-}
-@media (prefers-reduced-motion: reduce) {
-  .scroll-arrow {
-    animation: none;
-  }
-}
 
 /* Scroll ring: once full, a quick bouncy scale before it goes somewhere
    (components/scroll-ring.tsx; RING_HOLD leaves time for it) */

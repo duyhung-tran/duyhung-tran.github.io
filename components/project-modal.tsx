@@ -12,7 +12,7 @@ import { coverPage, revealPage } from "@/lib/project-morph";
 import { motionAllowed, useAnimationsOn } from "@/lib/animation-setting";
 import LazyVideo from "@/components/lazy-video";
 import { videoAspect } from "@/lib/video-sizes";
-import { ScrollHint } from "@/components/scroll-hint";
+import { MediaPager } from "@/components/media-pager";
 import { RING_FULL, RING_HOLD, RING_IDLE, RING_PULL, RING_SECTION, ScrollRing, rubberBand } from "@/components/scroll-ring";
 
 type Props = {
@@ -134,9 +134,6 @@ function ModalContent({
     const morphLayerRef = useRef<HTMLDivElement>(null);
     // The media column's scroller, so a wheel anywhere on the panel can scroll it
     const mediaScrollerRef = useRef<HTMLDivElement>(null);
-    // The scroll hint (a pill at the top of the media): once the media has scrolled
-    // past CURSOR_HINT_SCROLL px it has done its job and stays gone for this modal
-    const [scrollHintDone, setScrollHintDone] = useState(false);
     // The scroll ring only leads to pages on this site, never to an external link or the placeholder
     // (nor for NDA projects, which point to "Contact for details" instead)
     const ringOpens = p.gallery && !p.contact && link.startsWith("/") ? link : null;
@@ -317,10 +314,8 @@ function ModalContent({
                                 p={p}
                                 mediaClass={mediaClass}
                                 scrollerRef={mediaScrollerRef}
-                                onScrolled={(top) => top > CURSOR_HINT_SCROLL && setScrollHintDone(true)}
-                                // Home page modal: a "scroll down" hint at the top of the media while it is open,
-                                // until the first scroll; only when there's something to scroll to (a gallery)
-                                scrollHint={wide && (p.gallery?.length ?? 0) > 0 ? stage === "idle" && !scrollHintDone : undefined}
+                                // Home page modal: pagination at the left of the media; only when there's a gallery to step through
+                                pager={wide && (p.gallery?.length ?? 0) > 0}
                                 // No scroll ring with animations off in the menu ("View entire project" still opens the page)
                                 onRingFull={animationsOn ? openProject : undefined}
                             />
@@ -857,9 +852,6 @@ const SCROLLBAR_INSET = 6;
 const SCROLLBAR_HIDE = 800;
 // Share of the column's height the ring takes, at its bottom
 const RING_SHARE = 1 / 3;
-// Media scrolled past this (px), the scroll hint fades out for good: 0, so it goes as
-// soon as the visitor starts scrolling
-const CURSOR_HINT_SCROLL = 0;
 // How long the scrollbar shows, faintly, after the modal opens (ms)
 const SCROLLBAR_PEEK = 1000;
 
@@ -871,17 +863,14 @@ function MediaColumn({
     mediaClass,
     scrollerRef,
     onRingFull,
-    onScrolled,
-    scrollHint,
+    pager,
 }: {
     p: ProjectOverview;
     mediaClass: string;
     scrollerRef: RefObject<HTMLDivElement | null>;
     onRingFull?: () => void;
-    // Told the column's scroll position on every scroll
-    onScrolled?: (top: number) => void;
-    // Whether the "scroll down" hint shows at the top of the column (undefined: no hint at all)
-    scrollHint?: boolean;
+    // Whether the pagination shows at the left of the column
+    pager?: boolean;
 }) {
     const ringSectionRef = useRef<HTMLDivElement>(null);
     // The media and the ring, scrolled as one; it pins once its bottom reaches the column's
@@ -961,7 +950,6 @@ function MediaColumn({
         const el = scrollerRef.current;
         if (!el) return;
         setPeek(false);
-        onScrolled?.(el.scrollTop);
 
         // Thumb size and position, in px within the column. The track ends where the ring
         // pins in the column's bottom RING_SHARE, so the thumb hits the bottom as soon as the ring is reached;
@@ -1042,7 +1030,18 @@ function MediaColumn({
             onPointerEnter={(e) => e.pointerType === "mouse" && setHover(true)}
             onPointerLeave={() => setHover(false)}
         >
-            {scrollHint !== undefined && <ScrollHint show={scrollHint} />}
+            {pager && (
+                <MediaPager
+                    scrollerRef={scrollerRef}
+                    count={1 + gallery.length}
+                    // Stop short of where the scroll ring pins, so stepping through never starts filling it
+                    maxTop={() => {
+                        const el = scrollerRef.current;
+                        const section = ringSectionRef.current;
+                        return el && section ? ringStart(el, section) - 1 : Infinity;
+                    }}
+                />
+            )}
             <div
                 ref={scrollerRef}
                 onScroll={onScroll}
@@ -1063,11 +1062,11 @@ function MediaColumn({
                             : undefined
                     }
                 >
-                <div className="relative flex items-center justify-center" style={{ height: "100cqh" }}>{main}</div>
+                <div data-page className="relative flex items-center justify-center" style={{ height: "100cqh" }}>{main}</div>
 
                 {gallery.map((m) => (
                     // Screenshots and mockups sit whole, full width, each as tall as it is, on the light grey used on the project pages
-                    <div key={m.src} className="bg-[var(--container-bg-2)]">
+                    <div key={m.src} data-page className="bg-[var(--container-bg-2)]">
                         {m.kind === "video" ? (
                             // Gallery videos further down the column load as they're scrolled to
                             <LazyVideo src={m.src} aria-label={m.alt} className="block w-full h-auto" />
