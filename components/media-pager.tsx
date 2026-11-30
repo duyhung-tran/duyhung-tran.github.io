@@ -70,11 +70,11 @@ export function MediaPager({
                 <ChevronUp className="size-5" strokeWidth={2} />
             </button>
 
-            <div aria-hidden="true" className={`${PILL} w-10 py-5 flex flex-col items-center gap-1.5`}>
+            <div aria-hidden="true" className={`${PILL} w-10 py-5 flex flex-col items-center gap-2`}>
                 {Array.from({ length: count }, (_, i) => (
                     <div
                         key={i}
-                        className={`size-1 rounded-full transition-colors duration-300 ${i === index ? "bg-[#505050]" : "bg-[#d9d9d9]"}`}
+                        className={`size-[5px] rounded-full transition-colors duration-300 ${i === index ? "bg-[#505050]" : "bg-[#d9d9d9]"}`}
                     />
                 ))}
             </div>
