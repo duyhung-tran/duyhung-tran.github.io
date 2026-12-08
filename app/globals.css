@@ -51,6 +51,50 @@
   --sidebar-accent-foreground: oklch(0.205 0 0);
   --sidebar-border: oklch(0.922 0 0);
   --sidebar-ring: oklch(0.708 0 0);
+
+  /* Frosted controls over media (the project modal's pager, components/media-pager.tsx) */
+  --frost-bg: rgb(240 240 240 / 0.7);
+  --dot: #d9d9d9;
+  --dot-active: #505050;
+}
+
+/* Dark mode: the menu's switch (lib/theme-setting.ts) puts .dark on <html> */
+html.dark {
+  --colour-bodytext: #e4e4e4;
+  --colour-bodytext-reversed: #2a2a2a;
+  --colour-bodytext-light: #6e6e6e;
+  --colour-pure: #ffffff;
+  --colour-pure-reversed: #000000;
+  --nav-bg: #1b1b1b;
+  --nav-border: rgba(255, 255, 255, 0.12);
+  --container-bg: #181818;
+  --container-bg-reversed: #e4e4e4;
+  --container-bg-2: #232323;
+  --link-hover-bg: rgba(255, 255, 255, 0.1);
+  --mrfork-surface: #1b1b1b;
+  --mrfork-surface-hover: #232323;
+
+  --background: #121212;
+  --foreground: oklch(0.93 0 0);
+  --card: oklch(0.205 0 0);
+  --card-foreground: oklch(0.93 0 0);
+  --popover: oklch(0.205 0 0);
+  --popover-foreground: oklch(0.93 0 0);
+  --primary: oklch(0.922 0 0);
+  --primary-foreground: oklch(0.205 0 0);
+  --secondary: oklch(0.269 0 0);
+  --secondary-foreground: oklch(0.985 0 0);
+  --muted: oklch(0.269 0 0);
+  --muted-foreground: oklch(0.708 0 0);
+  --accent: oklch(0.269 0 0);
+  --accent-foreground: oklch(0.985 0 0);
+  --border: oklch(1 0 0 / 10%);
+  --input: oklch(1 0 0 / 15%);
+  --ring: oklch(0.556 0 0);
+
+  --frost-bg: rgb(40 40 40 / 0.7);
+  --dot: #4a4a4a;
+  --dot-active: #d4d4d4;
 }
 
 body {

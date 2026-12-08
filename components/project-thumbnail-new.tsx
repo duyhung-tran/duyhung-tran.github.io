@@ -77,7 +77,8 @@ export default function ProjectThumbnail(props: Props) {
                         // How wide the tile shows: home grid (1 / 2 / 3 columns), archive squares (65% of 1 / 3 / 4 columns)
                         sizes={square ? "(min-width: 1536px) 17vw, (min-width: 1024px) 22vw, 65vw" : "(min-width: 1536px) 33vw, (min-width: 1024px) 50vw, 100vw"}
                         data-tile-media
-                        className={square ? "w-[65%] h-auto object-contain" : "object-contain w-auto h-auto"}
+                        // Fills the tile and crops what's over, the same as the videos
+                        className={square ? "w-[65%] h-auto object-contain" : "absolute inset-0 w-full h-full object-cover"}
                     />
                 )}
 

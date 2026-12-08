@@ -30,13 +30,13 @@ type Props = {
 // on tablets, full width as a bottom sheet on phones.
 // The home page's modal (wide) is 86% of the window wide but keeps that same height,
 // and gives the media 60% of the width instead of about 56%.
-// On 2xl screens both are 90% of that size, same shape.
+// On 2xl screens both are smaller than that, same shape: 90% for project pages, 96% for the home page's.
 const panelSize = {
     normal:
         "lg:w-[min(76vw,calc((100dvh-80px)*1000/540))] 2xl:w-[min(68.4vw,calc((100dvh-80px)*0.9*1000/540))] lg:aspect-[1000/540]",
     wide:
         "lg:w-[min(80vw,calc((100dvh-80px)*80/76*1000/540))] lg:h-[min(calc(76vw*540/1000),calc(100dvh-80px))] " +
-        "2xl:w-[min(72vw,calc((100dvh-80px)*0.9*80/76*1000/540))] 2xl:h-[min(calc(68.4vw*540/1000),calc((100dvh-80px)*0.9))]",
+        "2xl:w-[min(76.8vw,calc((100dvh-80px)*0.96*80/76*1000/540))] 2xl:h-[min(calc(72.96vw*540/1000),calc((100dvh-80px)*0.96))]",
 };
 const panelColumns = {
     normal: "lg:grid-cols-[2.5fr_2fr]",

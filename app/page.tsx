@@ -36,7 +36,7 @@ export default function Home2() {
           <div className="mb-10"></div>
 
           <Enter order={0}>
-            <p className="text-sm text-[var(--colour-bodytext)] leading-loose">Currently reading tickets at <Hyperlink link="https://research.samsung.com/srca" target="_blank" text="Samsung R&D Institute Canada"/>.</p>
+            <p className="text-sm text-[var(--colour-bodytext)] leading-loose">Currently reading tickets at <Hyperlink textSize="text-sm" link="https://research.samsung.com/srca" target="_blank" text="Samsung R&D Institute Canada"/>.</p>
           </Enter>
           <div className="mb-11"></div>
 

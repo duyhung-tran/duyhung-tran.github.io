@@ -6,7 +6,7 @@ import { ChevronDown, ChevronUp } from "lucide-react";
 // Frosted pill look shared by every part of the pager: no border, a light grey tint so it stands out
 // from the media's white background, with the media blurred behind it
 const PILL =
-    "rounded-full bg-[#f0f0f0]/70 backdrop-blur-[6px] text-[color-mix(in_srgb,var(--colour-bodytext)_60%,var(--colour-bodytext-light))]";
+    "rounded-full bg-[var(--frost-bg)] backdrop-blur-[6px] text-[color-mix(in_srgb,var(--colour-bodytext)_60%,var(--colour-bodytext-light))]";
 const BUTTON = `${PILL} pointer-events-auto size-10 flex items-center justify-center cursor-pointer transition-[color,opacity] hover:text-[var(--colour-bodytext)] disabled:opacity-40 disabled:cursor-default disabled:hover:text-[color-mix(in_srgb,var(--colour-bodytext)_60%,var(--colour-bodytext-light))]`;
 
 // The pieces of media in the scroller, in order (marked with data-page)
@@ -74,7 +74,7 @@ export function MediaPager({
                 {Array.from({ length: count }, (_, i) => (
                     <div
                         key={i}
-                        className={`size-[5px] rounded-full transition-colors duration-300 ${i === index ? "bg-[#505050]" : "bg-[#d9d9d9]"}`}
+                        className={`size-[5px] rounded-full transition-colors duration-300 ${i === index ? "bg-[var(--dot-active)]" : "bg-[var(--dot)]"}`}
                     />
                 ))}
             </div>

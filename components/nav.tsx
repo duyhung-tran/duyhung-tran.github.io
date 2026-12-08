@@ -45,7 +45,7 @@ export default function Nav(props: Props) {
         <div className={`flex gap-x-4 items-center ${isHome ? "" : "transition-all duration-300"}`}>
             {props.backLink ? (
             <div className="h-[54px] flex items-center">
-                <Hyperlink link="/" text="Back" variant="icon" icon={Undo2} muted />
+                <Hyperlink textSize="text-sm" link="/" text="Back" variant="icon" icon={Undo2} muted />
             </div>
             ) : (
             <Link href="/" className="w-[54px]">

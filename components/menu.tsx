@@ -3,13 +3,15 @@
 import { useState, useEffect, useRef } from "react";
 import Link from "next/link";
 // import { useMrFork } from "./mr-fork/provider";
-import { Menu as MenuIcon, /* Utensils, */ X /* , SquareArrowOutUpRight */ } from "lucide-react";
+import { Menu as MenuIcon, SquareArrowOutUpRight, /* Utensils, */ X /* , SquareArrowOutUpRight */ } from "lucide-react";
 import { setAnimations, useAnimationsOn } from "@/lib/animation-setting";
+import { setDarkMode, useDarkMode } from "@/lib/theme-setting";
 
 export default function Menu() {
     const [openMenu, setOpenMenu] = useState(false);
     const menuRef = useRef<HTMLDivElement>(null);
     const animationsOn = useAnimationsOn();
+    const darkMode = useDarkMode();
     // const mrFork = useMrFork();
 
     useEffect(() => {
@@ -43,13 +45,13 @@ export default function Menu() {
             {/* Next.js links: pages switch in place (prefetched) instead of reloading the whole site */}
             {openMenu && (
                 <div className="absolute right-0 mt-0 bg-[var(--container-bg)] border border-[var(--nav-border)] p-1 overflow-hidden">
-                    <Link href="/" onClick={() => setOpenMenu(false)} className="mb-1 block w-70 px-4 py-5 text-xs text-[var(--colour-bodytext)] hover:bg-[var(--nav-border)]">
+                    <Link href="/" onClick={() => setOpenMenu(false)} className="mb-1 block w-70 px-4 py-4 text-xs text-[var(--colour-bodytext)] hover:bg-[var(--nav-border)]">
                         Home
                     </Link>
-                    <Link href="/about" onClick={() => setOpenMenu(false)} className="mb-1 block w-70 px-4 py-5 text-xs text-[var(--colour-bodytext)] hover:bg-[var(--nav-border)]">
+                    <Link href="/about" onClick={() => setOpenMenu(false)} className="mb-1 block w-70 px-4 py-4 text-xs text-[var(--colour-bodytext)] hover:bg-[var(--nav-border)]">
                         About
                     </Link>
-                    <Link href="/archive" onClick={() => setOpenMenu(false)} className="mb-1 block w-70 px-4 py-5 text-xs text-[var(--colour-bodytext)] hover:bg-[var(--nav-border)]">
+                    <Link href="/archive" onClick={() => setOpenMenu(false)} className="mb-1 block w-70 px-4 py-4 text-xs text-[var(--colour-bodytext)] hover:bg-[var(--nav-border)]">
                         Archive
                     </Link>
                     <div className="mb-1"></div>
@@ -73,20 +75,17 @@ export default function Menu() {
                         />
                     </button>
                     <div className="mb-1"></div> */}
-                    {/* Contacts button, hidden for now
                     <a
                         href="/resume.pdf"
                         target="_blank"
                         rel="noopener noreferrer"
                         className="flex justify-between items-center gap-3 p-4 border-1 text-xs text-[var(--colour-bodytext)] hover:bg-[var(--container-bg-reversed)] hover:text-[var(--colour-bodytext-reversed)]"
                     >
-                        <span>Contacts</span>
+                        <span>Résumé</span>
                         <SquareArrowOutUpRight className="size-3.5" aria-hidden="true"/>
                     </a>
-                    */}
-                    {/* Settings, apart from the navigation above */}
-                    <hr className="my-1 border-[var(--nav-border)]" />
-                    {/* Turns every animation on the site on or off (lib/animation-setting.ts); remembered in this browser */}
+                   
+                    {/* <hr className="my-1 border-[var(--nav-border)]" />
                     <button
                         type="button"
                         role="switch"
@@ -95,10 +94,8 @@ export default function Menu() {
                         onClick={() => setAnimations(!animationsOn)}
                         className="flex w-70 items-center justify-between gap-3 px-4 py-2.5 text-xs text-left text-[var(--colour-bodytext)] hover:bg-[var(--nav-border)] cursor-pointer"
                     >
-                        {/* The label, with a small hint under it on when to switch it off */}
                         <span className="flex flex-col gap-1">
                             Transition animations
-                            {/* A bit darker than the light text colour, so it still reads on the hover background */}
                             <span id="animations-hint" className="text-[color-mix(in_srgb,var(--colour-bodytext)_35%,var(--colour-bodytext-light))]">
                                 Turn off if things feel laggy
                             </span>
@@ -115,7 +112,29 @@ export default function Menu() {
                                 }`}
                             />
                         </span>
-                    </button>
+                    </button> */}
+                    {/* <button
+                        type="button"
+                        role="switch"
+                        aria-checked={darkMode}
+                        onClick={() => setDarkMode(!darkMode)}
+                        // One line of text, so py-5 (like the page links) to match the rows above
+                        className="flex w-70 items-center justify-between gap-3 px-4 py-5 text-xs text-left text-[var(--colour-bodytext)] hover:bg-[var(--nav-border)] cursor-pointer"
+                    >
+                        <span>Dark mode</span>
+                        <span
+                            aria-hidden="true"
+                            className={`relative inline-flex h-4 w-7 shrink-0 items-center rounded-full transition-colors ${
+                                darkMode ? "bg-[var(--container-bg-reversed)]" : "bg-[var(--colour-bodytext-light)]"
+                            }`}
+                        >
+                            <span
+                                className={`absolute size-3 rounded-full bg-[var(--container-bg)] shadow-sm transition-transform ${
+                                    darkMode ? "translate-x-3.5" : "translate-x-0.5"
+                                }`}
+                            />
+                        </span>
+                    </button> */}
                 </div>
             )}
         </div>
