@@ -11,7 +11,7 @@ import { NO_LINK_YET, linkTarget, type ProjectOverview } from "@/lib/project-ove
 import { coverPage, revealPage } from "@/lib/project-morph";
 import { motionAllowed, useAnimationsOn } from "@/lib/animation-setting";
 import LazyVideo from "@/components/lazy-video";
-import { videoAspect } from "@/lib/video-sizes";
+import { videoAspect, videoPoster } from "@/lib/video-sizes";
 import { MediaPager } from "@/components/media-pager";
 import { RING_FULL, RING_HOLD, RING_IDLE, RING_PULL, RING_SECTION, ScrollRing, rubberBand } from "@/components/scroll-ring";
 
@@ -988,6 +988,7 @@ function MediaColumn({
         <video
             key={p.videoSrc}
             src={p.videoSrc}
+            poster={videoPoster(p.videoSrc)}
             autoPlay
             muted
             loop

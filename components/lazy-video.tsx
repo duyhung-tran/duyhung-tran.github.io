@@ -1,7 +1,7 @@
 "use client"
 
 import { useEffect, useRef, useState, type VideoHTMLAttributes } from "react";
-import { videoAspect } from "@/lib/video-sizes";
+import { videoAspect, videoPoster } from "@/lib/video-sizes";
 
 // A looping, muted video that only downloads once it comes near the screen, and pauses
 // while it's off screen. Autoplaying <video>s otherwise all download in full as soon as
@@ -15,7 +15,7 @@ type Props = Omit<VideoHTMLAttributes<HTMLVideoElement>, "src"> & {
 // How far outside the screen a video starts loading
 const NEAR = "400px 0px";
 
-export default function LazyVideo({ src, eager = false, autoPlay = true, style, ...props }: Props) {
+export default function LazyVideo({ src, eager = false, autoPlay = true, poster, style, ...props }: Props) {
     const ref = useRef<HTMLVideoElement>(null);
     const [load, setLoad] = useState(eager);
 
@@ -45,6 +45,8 @@ export default function LazyVideo({ src, eager = false, autoPlay = true, style, 
             ref={ref}
             src={load ? src : undefined}
             preload={load ? "auto" : "none"}
+            // A still of the first frame fills the box until the video loads
+            poster={poster ?? videoPoster(src)}
             autoPlay={autoPlay}
             muted
             loop

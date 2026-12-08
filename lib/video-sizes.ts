@@ -15,10 +15,10 @@ const sizes: Record<string, [number, number]> = {
     "/cardio/sol-4.mp4": [674, 1412],
     "/cardio/swiping.mp4": [674, 1412],
     "/dragdrop/dragdrop.mov": [1600, 986],
-    "/fraser-health/fh.mov": [2560, 1542],
-    "/mirror/mirror.mov": [2162, 1496],
+    "/fraser-health/fh.mp4": [1600, 964],
+    "/mirror/mirror.mp4": [1600, 1108],
     "/organizations/organizations.mp4": [1920, 1382],
-    "/peri/peri.mov": [1600, 1032],
+    "/peri/peri.mp4": [1600, 1032],
     "/rules/geofence.mp4": [1600, 1152],
 };
 
@@ -27,4 +27,12 @@ const sizes: Record<string, [number, number]> = {
 export function videoAspect(src: string): string | undefined {
     const size = sizes[src];
     return size ? `${size[0]} / ${size[1]}` : undefined;
+}
+
+// Still of a video's first frame (made with ffmpeg, saved next to it as "<name>-poster.jpg"),
+// shown in the video's box until the video loads, so the box isn't blank meanwhile.
+// Every video listed above has one; make one when adding a video:
+//   ffmpeg -i video.mp4 -frames:v 1 -vf "scale='min(1200,iw)':-2" -q:v 5 video-poster.jpg
+export function videoPoster(src: string): string | undefined {
+    return src in sizes ? src.replace(/\.[^./]+$/, "-poster.jpg") : undefined;
 }

@@ -58,10 +58,10 @@ export const CONTACT_LINK = "/resume.pdf";
 // In display order
 export const archiveOverviews: ProjectOverview[] = [
     { slug: "elevator", title: "Make accessibility accessible", summary: "Toolkit", imageSrc: "/elevator/elevator.png", credits: ["Abbey P.", "Andrea S.", "Francesca R."] },
-    { slug: "peri", title: "Smart contact lenses capture unnoticed moments", summary: "Wearables", videoSrc: "/peri/peri.mov", link: "https://devpost.com/software/peri-lo10mw", credits: ["Brandon W.", "Celine A. S.", "Kasey L."] },
+    { slug: "peri", title: "Smart contact lenses capture unnoticed moments", summary: "Wearables", videoSrc: "/peri/peri.mp4", link: "https://devpost.com/software/peri-lo10mw", credits: ["Brandon W.", "Celine A. S.", "Kasey L."] },
     { slug: "canal", title: "Consume long-form content with short-form tendencies", summary: "Streaming platform", videoSrc: "/canal/canal.mov", credits: ["Jasper L.", "Irena O.", "Christina R."] },
-    { slug: "mirror", title: "Navigate small photobooth space", summary: "Customer experience", videoSrc: "/mirror/mirror.mov", credits: ["Mariam", "Jenna", "Taji"] },
-    { slug: "fraser-health", title: "Introduces Fraser Health's offerings and clients' credits", summary: "Client marketing", videoSrc: "/fraser-health/fh.mov" },
+    { slug: "mirror", title: "Navigate small photobooth space", summary: "Customer experience", videoSrc: "/mirror/mirror.mp4", credits: ["Mariam", "Jenna", "Taji"] },
+    { slug: "fraser-health", title: "Introduces Fraser Health's offerings and clients' credits", summary: "Client marketing", videoSrc: "/fraser-health/fh.mp4" },
     { slug: "dragdrop", title: "Drag & drop songs between playlists", summary: "Spotify POC", videoSrc: "/dragdrop/dragdrop.mov", link: "https://www.figma.com/proto/xYL2PzUpTvgKlnxTzp7a5O/Portfolio-2025?page-id=375%3A2980&node-id=375-2981&viewport=743%2C390%2C0.24&t=AVR9d3tvwFyFaaeT-1&scaling=scale-down&content-scaling=fixed" },
     { slug: "cooling", title: "Bring cooling to vulnerable populations", summary: "Service design", imageSrc: "/cooling/Cool tgt.png", credits: ["Abbey P.", "Mikael G.", "Alexander K."] },
 ];
