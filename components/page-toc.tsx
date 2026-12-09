@@ -4,15 +4,14 @@ import { useEffect, useState } from "react";
 import { motion, useReducedMotion } from "framer-motion";
 import { whenPageRevealed } from "@/lib/project-morph";
 import { useNoModal } from "@/lib/modal-setting";
-import PageEnter from "@/components/page-enter";
 
 export type TocItem = { id: string; label: string };
 
 // Project page table of contents (Figma: Portfolio 2027, node 478:40109).
 // Sticky in the left column; the section being read is dark, the rest light grey.
 // The items slide up one after another once the visitor starts scrolling the page
-// (and not before the modal's morph has revealed it). In "No modal mode" it's there from the
-// start instead, sliding up together with the rest of the page (components/page-enter.tsx).
+// (and not before the modal's morph has revealed it). In "No modal mode" it's simply there
+// from the start, like the back link and menu, while the page content slides up.
 const slideEase = [0.22, 1, 0.36, 1] as const;
 
 export default function PageToc({ items }: { items: TocItem[] }) {
@@ -84,18 +83,16 @@ export default function PageToc({ items }: { items: TocItem[] }) {
         </a>
     );
 
-    // "No modal mode": the whole list enters with the page, all at once
+    // "No modal mode": shown in place from the first paint, no animation
     if (noModal) {
         return (
-            <PageEnter>
-                <nav aria-label="On this page">
-                    <ul className="flex flex-col gap-2">
-                        {items.map(({ id, label }) => (
-                            <li key={id}>{link(id, label)}</li>
-                        ))}
-                    </ul>
-                </nav>
-            </PageEnter>
+            <nav aria-label="On this page">
+                <ul className="flex flex-col gap-2">
+                    {items.map(({ id, label }) => (
+                        <li key={id}>{link(id, label)}</li>
+                    ))}
+                </ul>
+            </nav>
         );
     }
 
