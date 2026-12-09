@@ -97,11 +97,11 @@ export const homeOverviews: ProjectOverview[] = [
       ],
       description: "Improve the cardio running experience with personalized music selection and playlists.",
       overview: { company: "Personal project", companyLabel: "Type", product: "Spotify POC", focus: ["UX design"] } },
-    { slug: "knoxagent", title: "Interactive widgets for agents experiences", summary: "Samsung Knox AI Assist", imageSrc: "/knoxagent/agent.png", link: "/knoxagent", coverMedia: true, contact: CONTACT_LINK,
-      description: "A reusable chassis of interactive widgets for the Knox Cloud Services AI assistant (details under NDA).",
-      overview: { company: "Samsung", product: "In-console AI assistant", status: "Shipped", focus: ["Design system", "Agent experience"] } },
-    { slug: "health", title: "Supporting a healthy weight journey", summary: "Samsung Health", imageSrc: "/health/health logo.png", link: "/health", coverMedia: true, contact: CONTACT_LINK,
-      description: "Research into where Samsung Health can fill the gaps in supporting healthy weight journeys (details under NDA).",
+    { slug: "knoxagent", title: "Interactive widgets for agents experiences", summary: "Samsung Knox AI Assist", imageSrc: "/knoxagent/agent.png", link: "/aiassist", coverMedia: true, contact: CONTACT_LINK,
+      description: "A reusable chassis of interactive widgets for the Knox Cloud Services AI assistant.",
+      overview: { company: "Samsung", product: "In-console AI assistant", status: "Shipped", focus: ["Design system, agent experience"] } },
+    { slug: "health", title: "Supporting a healthy weight journey", summary: "Samsung Health", imageSrc: "/health/health logo.png", link: "/samsunghealth", coverMedia: true, contact: CONTACT_LINK,
+      description: "Research into where Samsung Health can fill the gaps in supporting healthy weight journeys.",
       overview: { company: "Samsung", product: "Samsung Health", status: "Shipped", focus: ["UX Research"] } },
 ];
 

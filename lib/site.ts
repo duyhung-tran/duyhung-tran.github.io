@@ -11,7 +11,7 @@ export const projects: Project[] = [
   {
     id: "knoxagent",
     name: "Samsung Knox in-console AI agent",
-    href: "/knoxagent",
+    href: "/aiassist",
     image: "/knoxagent/agent.png",
   },
   {
@@ -23,7 +23,7 @@ export const projects: Project[] = [
   {
     id: "health",
     name: "Samsung Health research initiatives",
-    href: "/health",
+    href: "/samsunghealth",
     image: "/health/health logo.png",
   },
   {

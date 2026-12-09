@@ -5,6 +5,7 @@ import { useRouter } from "next/navigation";
 import { animate } from "framer-motion";
 import { ChevronDown } from "lucide-react";
 import { markRingArrival } from "@/lib/ring-arrival";
+import { useNoModal } from "@/lib/modal-setting";
 
 // The scroll ring: past the end of something, a ring pins in place and fills as the
 // scroll continues; once it is full (and stays full briefly) it goes somewhere.
@@ -96,7 +97,13 @@ const PAGE_RING_FILL = 1.9;
 // full, it goes to `href`. Scrolling back up empties it; stopping part way drains it.
 type PageEndRingProps = { href: string; label: string; fullLabel: string };
 
-export function PageEndRing({ href, label, fullLabel }: PageEndRingProps) {
+// None in "No modal mode": the page just ends
+export function PageEndRing(props: PageEndRingProps) {
+    const noModal = useNoModal();
+    return noModal ? null : <PageEndRingOn {...props} />;
+}
+
+function PageEndRingOn({ href, label, fullLabel }: PageEndRingProps) {
     const router = useRouter();
     const [progress, setProgress] = useState(0);
     useEffect(() => {
