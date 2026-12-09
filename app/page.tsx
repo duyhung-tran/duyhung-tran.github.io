@@ -9,17 +9,17 @@ import { homeOverviews, linkTarget, NO_LINK_YET } from "@/lib/project-overviews"
 import { useIsPhone } from "@/lib/use-is-phone";
 import Enter from "@/components/enter";
 import { cameThroughRing } from "@/lib/ring-arrival";
-import { useAnimationsOn } from "@/lib/animation-setting";
+import { useNoModal } from "@/lib/modal-setting";
 
 export default function Home2() {
   // The overview modal lives in the root layout, so it can stay up while its project page loads
   const openProjectModal = useOpenProjectModal();
   // Phones skip the overview modal: tapping a tile goes straight to the project page
   const isPhone = useIsPhone();
-  // So do visitors who turned animations off in the menu (the archive page keeps its modal),
-  // except for projects with no page of their own (no gallery, or details under NDA):
-  // those still open their modal, since there's nowhere else to go
-  const animationsOn = useAnimationsOn();
+  // So does "No modal mode" in the menu (the archive page keeps its modal), except for
+  // projects with no page of their own (no gallery, or details under NDA): those still
+  // open their modal, since there's nowhere else to go
+  const noModal = useNoModal();
   const [throughRing] = useState(cameThroughRing);
   // Arriving through the ring from the bottom of a project page: start at the top,
   // before the first paint so the bottom of the page never shows
@@ -46,7 +46,7 @@ export default function Home2() {
               // Same destination as the modal's "View project" button
               const link = p.link ?? NO_LINK_YET;
               const hasPage = (p.gallery?.length ?? 0) > 0 && !p.contact;
-              const skipModal = isPhone || (!animationsOn && hasPage);
+              const skipModal = isPhone || (noModal && hasPage);
               return (
                 // Phones have no modal to show a project without a page, so those tiles are left out there
                 <Enter key={p.slug} order={1 + i} className={hasPage ? undefined : "max-md:hidden"}>

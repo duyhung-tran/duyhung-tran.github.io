@@ -7,8 +7,6 @@ import Footer from "@/components/footer";
 import { MrForkProvider } from "@/components/mr-fork/provider";
 import { ProjectModalHost } from "@/components/project-modal-host";
 import { HeyStalker } from "@/components/hey-stalker";
-import Script from "next/script";
-import { animationSettingScript } from "@/lib/animation-setting";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -33,11 +31,8 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    // suppressHydrationWarning: the script below may add the no-motion class before React loads
     <html lang="en" suppressHydrationWarning>
       <head>
-        {/* Animations switched off in the menu: applied before the page shows */}
-        <Script id="animation-setting" strategy="beforeInteractive" dangerouslySetInnerHTML={{ __html: animationSettingScript }} />
       </head>
       <body
         className={`${geistSans.variable} antialiased`}

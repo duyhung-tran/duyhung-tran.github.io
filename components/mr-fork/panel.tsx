@@ -8,7 +8,7 @@ import { getProject, type Project } from "@/lib/site";
 import { scriptedEngine, STARTER_SUGGESTIONS } from "@/lib/chat/scripted";
 import type { ChatEngine, ChatMessage, ChatReply } from "@/lib/chat/types";
 import { loadSession, saveSession } from "./session";
-import { motionAllowed } from "@/lib/animation-setting";
+import { motionAllowed } from "@/lib/modal-setting";
 
 // Swap this for an AI-backed engine later; nothing else needs to change.
 const engine: ChatEngine = scriptedEngine;

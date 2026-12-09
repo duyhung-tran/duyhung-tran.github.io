@@ -9,9 +9,9 @@ import { AnimatePresence, animate, motion } from "framer-motion";
 import { FolderOpen, Mail, SquareArrowOutUpRight, X } from "lucide-react";
 import { NO_LINK_YET, linkTarget, type ProjectOverview } from "@/lib/project-overviews";
 import { coverPage, revealPage } from "@/lib/project-morph";
-import { motionAllowed, useAnimationsOn } from "@/lib/animation-setting";
+import { motionAllowed, noModalOn } from "@/lib/modal-setting";
 import LazyVideo from "@/components/lazy-video";
-import { videoAspect, videoPoster } from "@/lib/video-sizes";
+import { videoAspect } from "@/lib/video-sizes";
 import { MediaPager } from "@/components/media-pager";
 import { RING_FULL, RING_HOLD, RING_IDLE, RING_PULL, RING_SECTION, ScrollRing, rubberBand } from "@/components/scroll-ring";
 
@@ -124,7 +124,6 @@ function ModalContent({
     // Opened from a home tile it starts at "opening" (growing out of the tile), and closes
     // through "closing" (shrinking back into it) while the tile is still on screen.
     const [tileMorph] = useState(() => canTileMorph(origin));
-    const animationsOn = useAnimationsOn();
     const [stage, setStage] = useState<"idle" | "navigating" | "exiting" | "morphing" | "revealing" | "opening" | "closing">(
         tileMorph ? "opening" : "idle",
     );
@@ -316,8 +315,7 @@ function ModalContent({
                                 scrollerRef={mediaScrollerRef}
                                 // Home page modal: pagination at the left of the media; only when there's a gallery to step through
                                 pager={wide && (p.gallery?.length ?? 0) > 0}
-                                // No scroll ring with animations off in the menu ("View entire project" still opens the page)
-                                onRingFull={animationsOn ? openProject : undefined}
+                                onRingFull={openProject}
                             />
 
                             <div className="p-8 md:p-10 lg:pt-[clamp(48px,8vh,104px)] lg:pb-[clamp(40px,7vh,88px)] lg:overflow-y-auto lg:flex lg:flex-col">
@@ -459,10 +457,13 @@ function ModalContent({
 
 
 
-// The tile the modal was opened from is still on the page and on screen (and the visitor is fine with motion)
+// The tile the modal was opened from is still on the page and on screen (and the visitor is fine with motion).
+// Otherwise the panel scales up out of a blur, and back down into one when it closes (panelMotion)
 function canTileMorph(tile?: HTMLElement) {
     if (!tile || !tile.isConnected) return false;
-    // Off in the menu, or the system asks for reduced motion
+    // "No modal mode" in the menu: the modals that are left use the scale and blur instead
+    if (noModalOn()) return false;
+    // The system asks for reduced motion
     if (!motionAllowed()) return false;
     const box = tile.getBoundingClientRect();
     return box.width > 0 && box.bottom > 0 && box.top < window.innerHeight;
@@ -506,6 +507,8 @@ function copyMedia(src: HTMLElement, box: Box, layer: HTMLElement) {
     const copy = src.cloneNode(true) as HTMLElement;
     copy.removeAttribute("class");
     copy.removeAttribute("id");
+    // A video's poster is its first frame: it would flash over the still of the current frame below
+    copy.removeAttribute("poster");
     Object.assign(copy.style, {
         position: "absolute",
         inset: "0",
@@ -717,7 +720,7 @@ function clearMorphLayer(sheet: HTMLElement, layer: HTMLElement) {
 
 // The page underneath has a first section to morph into (and the visitor is fine with motion)
 function canMorph() {
-    // Off in the menu, or the system asks for reduced motion
+    // The system asks for reduced motion
     if (!motionAllowed()) return false;
     return document.querySelector('[data-morph-target="title"]') !== null;
 }
@@ -988,7 +991,6 @@ function MediaColumn({
         <video
             key={p.videoSrc}
             src={p.videoSrc}
-            poster={videoPoster(p.videoSrc)}
             autoPlay
             muted
             loop

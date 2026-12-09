@@ -5,7 +5,6 @@ import { useRouter } from "next/navigation";
 import { animate } from "framer-motion";
 import { ChevronDown } from "lucide-react";
 import { markRingArrival } from "@/lib/ring-arrival";
-import { useAnimationsOn } from "@/lib/animation-setting";
 
 // The scroll ring: past the end of something, a ring pins in place and fills as the
 // scroll continues; once it is full (and stays full briefly) it goes somewhere.
@@ -97,13 +96,7 @@ const PAGE_RING_FILL = 1.9;
 // full, it goes to `href`. Scrolling back up empties it; stopping part way drains it.
 type PageEndRingProps = { href: string; label: string; fullLabel: string };
 
-// No ring at all with animations off in the menu: the page just ends
-export function PageEndRing(props: PageEndRingProps) {
-    const animationsOn = useAnimationsOn();
-    return animationsOn ? <PageEndRingOn {...props} /> : null;
-}
-
-function PageEndRingOn({ href, label, fullLabel }: PageEndRingProps) {
+export function PageEndRing({ href, label, fullLabel }: PageEndRingProps) {
     const router = useRouter();
     const [progress, setProgress] = useState(0);
     useEffect(() => {

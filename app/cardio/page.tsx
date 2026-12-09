@@ -9,6 +9,7 @@ import { SquareArrowOutUpRight, Info, Lightbulb, Target, User, Ruler, ListMusic,
 // import ProjectThumbnail from "@/components/project-thumbnail-new"; // for the hidden "Other works" section
 import PageToc, { type TocItem } from "@/components/page-toc";
 import ProjectIntro from "@/components/project-intro";
+import PageEnter from "@/components/page-enter";
 import { PageEndRing } from "@/components/scroll-ring";
 import { homeOverviews } from "@/lib/project-overviews";
 
@@ -44,15 +45,16 @@ export default function Cardio() {
 
             <div className="mt-15 lg:mt-10 pr-0 lg:pr-32">
                 {/* Same content as the project modal, which morphs into it when opened from the scroll ring */}
-                <ProjectIntro p={project} />
+                <PageEnter>
+                  <ProjectIntro p={project} />
+                  <div className="mb-15"></div>
 
-                <div className="mb-15"></div>
+                  <div className="flex justify-center items-center bg-white">
+                      <LazyVideo src="/cardio/cardio video.mp4" aria-label="card.io running progress ring" className="w-3/5" eager />
+                  </div>
 
-                <div className="flex justify-center items-center bg-white">
-                    <LazyVideo src="/cardio/cardio video.mp4" aria-label="card.io running progress ring" className="w-3/5" eager />
-                </div>
-
-                <div className="mb-15"></div>
+                  <div className="mb-15"></div>
+                </PageEnter>
 
                 <hr className="border-[var(--nav-border)]" />
 

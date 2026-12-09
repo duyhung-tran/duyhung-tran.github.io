@@ -9,6 +9,7 @@ import { Info, MapPinCheck, SlidersHorizontal, UserSearch, Pencil, Puzzle, Shiel
 // import ProjectThumbnail from "@/components/project-thumbnail-new"; // for the hidden "Other works" section
 import PageToc, { type TocItem } from "@/components/page-toc";
 import ProjectIntro from "@/components/project-intro";
+import PageEnter from "@/components/page-enter";
 import { PageEndRing } from "@/components/scroll-ring";
 import { homeOverviews } from "@/lib/project-overviews";
 
@@ -39,25 +40,26 @@ export default function Rules() {
 
             <div className="mt-15 lg:mt-10 pr-0 lg:pr-32">
                 {/* Same content as the project modal, which morphs into it when opened from the scroll ring */}
-                <ProjectIntro p={project} />
+                <PageEnter>
+                  <ProjectIntro p={project} />
+                  <div className="mb-15"></div>
 
-                <div className="mb-15"></div>
+                  <div className="px-8 py-6 border-1 rounded-xl flex gap-x-6 items-center">
+                      <Info className="w-5 h-5 text-[var(--colour-bodytext)] flex-shrink-0" />
+                      <p className="text-sm text-[var(--colour-bodytext)] leading-loose"><Hyperlink textSize="text-sm" link="https://www.samsungknox.com/en/solutions/it-solutions/knox-manage" target="_blank" text="Knox Manage"/> is Samsung's B2B device management solution that allows IT admins to remotely control corporate devices.</p>
+                  </div>
+                  <div className="mb-10"></div>
+                  <div className="flex justify-center bg-[var(--container-bg-2)] p-6 lg:p-20">
+                  {/* <div className="flex justify-center bg-[var(--container-bg-2)]"> */}
+                      <Image sizes="(min-width: 1024px) 40vw, 100vw" src="/rules/addgeofence.png" loading="eager" alt="knox manage geofence" width={1640} height={1228} className="w-full lg:w-[55%]"/>
+                  </div>
 
-                <div className="px-8 py-6 border-1 rounded-xl flex gap-x-6 items-center">
-                    <Info className="w-5 h-5 text-[var(--colour-bodytext)] flex-shrink-0" />
-                    <p className="text-sm text-[var(--colour-bodytext)] leading-loose"><Hyperlink textSize="text-sm" link="https://www.samsungknox.com/en/solutions/it-solutions/knox-manage" target="_blank" text="Knox Manage"/> is Samsung's B2B device management solution that allows IT admins to remotely control corporate devices.</p>
-                </div>
-                <div className="mb-10"></div>
-                <div className="flex justify-center bg-[var(--container-bg-2)] p-6 lg:p-20">
-                {/* <div className="flex justify-center bg-[var(--container-bg-2)]"> */}
-                    <Image sizes="(min-width: 1024px) 40vw, 100vw" src="/rules/addgeofence.png" loading="eager" alt="knox manage geofence" width={1640} height={1228} className="w-full lg:w-[55%]"/>
-                </div>
+                  <div className="mb-7"></div>
 
-                <div className="mb-7"></div>
+                  <p className="text-sm text-[var(--colour-bodytext)] leading-loose">Special thanks to: Tian Jia (Senior UX Designer), Hosoo Lee (Product Manager), Maia Puyat (UX Writer)</p>
 
-                <p className="text-sm text-[var(--colour-bodytext)] leading-loose">Special thanks to: Tian Jia (Senior UX Designer), Hosoo Lee (Product Manager), Maia Puyat (UX Writer)</p>
-
-                <div className="mb-15"></div>
+                  <div className="mb-15"></div>
+                </PageEnter>
 
                 <hr className="border-[var(--nav-border)]" />
 

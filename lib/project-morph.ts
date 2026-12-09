@@ -29,3 +29,9 @@ export function whenPageRevealed(play: () => void) {
     window.addEventListener(REVEAL_EVENT, play, { once: true });
     return () => window.removeEventListener(REVEAL_EVENT, play);
 }
+
+// Whether the modal is covering the page right now: true while a project page mounts
+// underneath the modal's scroll ring, so the page knows the morph will reveal it
+export function isPageCovered() {
+    return covered;
+}

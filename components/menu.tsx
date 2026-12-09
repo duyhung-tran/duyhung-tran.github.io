@@ -4,13 +4,13 @@ import { useState, useEffect, useRef } from "react";
 import Link from "next/link";
 // import { useMrFork } from "./mr-fork/provider";
 import { Menu as MenuIcon, SquareArrowOutUpRight, /* Utensils, */ X /* , SquareArrowOutUpRight */ } from "lucide-react";
-import { setAnimations, useAnimationsOn } from "@/lib/animation-setting";
+// import { setNoModal, useNoModal } from "@/lib/modal-setting"; // for the hidden No modal mode switch
 import { setDarkMode, useDarkMode } from "@/lib/theme-setting";
 
 export default function Menu() {
     const [openMenu, setOpenMenu] = useState(false);
     const menuRef = useRef<HTMLDivElement>(null);
-    const animationsOn = useAnimationsOn();
+    // const noModal = useNoModal();
     const darkMode = useDarkMode();
     // const mrFork = useMrFork();
 
@@ -85,30 +85,31 @@ export default function Menu() {
                         <SquareArrowOutUpRight className="size-3.5" aria-hidden="true"/>
                     </a>
                    
-                    {/* <hr className="my-1 border-[var(--nav-border)]" />
+                    {/* No modal mode switch: hidden, the mode is always on (lib/modal-setting.ts)
+                    <hr className="my-1 border-[var(--nav-border)]" />
                     <button
                         type="button"
                         role="switch"
-                        aria-checked={animationsOn}
-                        aria-describedby="animations-hint"
-                        onClick={() => setAnimations(!animationsOn)}
+                        aria-checked={noModal}
+                        aria-describedby="no-modal-hint"
+                        onClick={() => setNoModal(!noModal)}
                         className="flex w-70 items-center justify-between gap-3 px-4 py-2.5 text-xs text-left text-[var(--colour-bodytext)] hover:bg-[var(--nav-border)] cursor-pointer"
                     >
                         <span className="flex flex-col gap-1">
-                            Transition animations
-                            <span id="animations-hint" className="text-[color-mix(in_srgb,var(--colour-bodytext)_35%,var(--colour-bodytext-light))]">
-                                Turn off if things feel laggy
+                            No modal mode
+                            <span id="no-modal-hint" className="text-[color-mix(in_srgb,var(--colour-bodytext)_35%,var(--colour-bodytext-light))]">
+                                Open case studies straight to their page
                             </span>
                         </span>
                         <span
                             aria-hidden="true"
                             className={`relative inline-flex h-4 w-7 shrink-0 items-center rounded-full transition-colors ${
-                                animationsOn ? "bg-[var(--container-bg-reversed)]" : "bg-[var(--colour-bodytext-light)]"
+                                noModal ? "bg-[var(--container-bg-reversed)]" : "bg-[var(--colour-bodytext-light)]"
                             }`}
                         >
                             <span
                                 className={`absolute size-3 rounded-full bg-[var(--container-bg)] shadow-sm transition-transform ${
-                                    animationsOn ? "translate-x-3.5" : "translate-x-0.5"
+                                    noModal ? "translate-x-3.5" : "translate-x-0.5"
                                 }`}
                             />
                         </span>
