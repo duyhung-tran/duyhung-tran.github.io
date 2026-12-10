@@ -11,7 +11,8 @@ import { NO_LINK_YET, linkTarget, type ProjectOverview } from "@/lib/project-ove
 import { coverPage, revealPage } from "@/lib/project-morph";
 import { motionAllowed, noModalOn } from "@/lib/modal-setting";
 import LazyVideo from "@/components/lazy-video";
-import { videoAspect } from "@/lib/video-sizes";
+import { playableSrc, themedSrc, videoAspect } from "@/lib/video-sizes";
+import { useDarkMode } from "@/lib/theme-setting";
 import { MediaPager } from "@/components/media-pager";
 import { RING_FULL, RING_HOLD, RING_IDLE, RING_PULL, RING_SECTION, ScrollRing, rubberBand } from "@/components/scroll-ring";
 
@@ -335,7 +336,7 @@ function ModalContent({
                                         {/* Same labels and values as the overview block on the project page */}
                                         {/* Columns size to their content instead of splitting the width */}
                                         {/* The home page's modal (wide) spaces the two columns further apart */}
-                                        <div data-morph="overview" className={`grid grid-cols-[auto_auto] justify-start ${wide ? "gap-x-20" : "gap-x-12"} gap-y-4`}>
+                                        <div data-morph="overview" className={`grid grid-cols-[auto_auto] justify-start ${wide ? "gap-x-28" : "gap-x-16"} gap-y-4`}>
                                             <div>
                                                 <p className={labelClass}>{p.overview.companyLabel ?? "Company"}</p>
                                                 <p className={valueClass}>{p.overview.company}</p>
@@ -873,6 +874,7 @@ function MediaColumn({
     // Whether the pagination shows at the left of the column
     pager?: boolean;
 }) {
+    const dark = useDarkMode();
     const ringSectionRef = useRef<HTMLDivElement>(null);
     // The media and the ring, scrolled as one; it pins once its bottom reaches the column's
     // bottom (stageTop: column height minus its own, measured) while the ring fills. Pinned,
@@ -990,7 +992,8 @@ function MediaColumn({
     const main = p.videoSrc !== undefined ? (
         <video
             key={p.videoSrc}
-            src={p.videoSrc}
+            // The modal only renders in the browser, so it can pick Safari's file straight away
+            src={playableSrc(themedSrc(p.videoSrc, dark))}
             autoPlay
             muted
             loop

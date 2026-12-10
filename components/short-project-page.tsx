@@ -33,7 +33,7 @@ export default function ShortProjectPage({ slug, notice }: { slug: string; notic
 
                         {/* Why there's no more to see, with a button on the far right to ask about it
                             (on narrow screens the button drops below the text) */}
-                        <div className="px-8 py-6 border-1 rounded-xl flex flex-wrap gap-x-6 gap-y-4 items-center justify-between">
+                        <div className="px-8 py-6 bg-[var(--banner-bg)] rounded-xl flex flex-wrap gap-x-6 gap-y-4 items-center justify-between">
                             <div className="flex gap-x-6 items-center">
                                 <Info className="w-5 h-5 text-[var(--colour-bodytext)] flex-shrink-0" />
                                 <p className="text-base text-[var(--colour-bodytext)] leading-loose">{notice}</p>

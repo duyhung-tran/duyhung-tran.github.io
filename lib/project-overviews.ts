@@ -68,7 +68,7 @@ export const archiveOverviews: ProjectOverview[] = [
 
 // Home page projects, in display order. "View project" opens each case study page.
 export const homeOverviews: ProjectOverview[] = [
-    { slug: "rules", title: "Control devices based on locations", summary: "Samsung Knox Manage", videoSrc: "/rules/geofence.mp4", link: "/rules", coverMedia: true,
+    { slug: "rules", title: "Control devices based on locations", summary: "Samsung Knox Manage", videoSrc: "/rules/geofence.webm", link: "/rules", coverMedia: true,
       secondary: { label: "Documentation", link: "https://docs.samsungknox.com/admin/knox-manage/new-console/manage-rules/create-rules/" },
       gallery: [
         //   { src: "/rules/addgeofence-wide.png", kind: "image", alt: "Geofence in Knox Manage" },
@@ -78,7 +78,7 @@ export const homeOverviews: ProjectOverview[] = [
       ],
       description: "Event-based rules let IT admins switch device settings on and off automatically.",
       overview: { company: "Samsung", product: "Knox Manage (New Console)", status: "Live", focus: ["Feature design"] } },
-    { slug: "organizations", title: "Visualize hierarchical device management", summary: "Samsung Knox Manage", videoSrc: "/organizations/organizations.mp4", link: "/organizations", coverMedia: true,
+    { slug: "organizations", title: "Visualize hierarchical device management", summary: "Samsung Knox Manage", videoSrc: "/organizations/organizations.webm", link: "/organizations", coverMedia: true,
       secondary: { label: "Documentation", link: "https://docs.samsungknox.com/admin/knox-manage/new-console/manage-organizations/manage-organizations/" },
       gallery: [
           // { src: "/organizations/organizations-preview-wide.png", kind: "image", alt: "Organizations table" },
@@ -88,7 +88,7 @@ export const homeOverviews: ProjectOverview[] = [
       ],
       description: "Hierarchical table displaying how settings are passed down from parent to child entities.",
       overview: { company: "Samsung", product: "Knox Manage (New Console)", status: "Live", focus: ["Design system"] } },
-    { slug: "cardio", title: "Run with the right music", summary: "Spotify POC", videoSrc: "/cardio/cardio animation.mp4", link: "/cardio", coverMedia: true,
+    { slug: "cardio", title: "Run with the right music", summary: "Spotify POC", videoSrc: "/cardio/cardio.webm", link: "/cardio", coverMedia: true,
       secondary: { label: "Prototype", link: "https://www.figma.com/proto/5SjXuZ0MgUNMOFRmh3qOOY/card.io?page-id=0%3A1&node-id=24-151&viewport=779%2C110%2C0.2&t=Yy6S9WYqbPXyKWdL-1&scaling=scale-down&content-scaling=fixed&starting-point-node-id=24%3A151" },
       gallery: [
           { src: "/cardio/cardio video.mp4", kind: "video", alt: "Generating a playlist" },

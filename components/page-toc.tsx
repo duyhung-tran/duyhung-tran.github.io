@@ -2,21 +2,25 @@
 
 import { useEffect, useState } from "react";
 import { motion, useReducedMotion } from "framer-motion";
-import { whenPageRevealed } from "@/lib/project-morph";
+import Enter from "@/components/enter";
+import { isPageCovered, whenPageRevealed } from "@/lib/project-morph";
 import { useNoModal } from "@/lib/modal-setting";
 
 export type TocItem = { id: string; label: string };
 
 // Project page table of contents (Figma: Portfolio 2027, node 478:40109).
 // Sticky in the left column; the section being read is dark, the rest light grey.
-// The items slide up one after another once the visitor starts scrolling the page
-// (and not before the modal's morph has revealed it). In "No modal mode" it's simply there
-// from the start, like the back link and menu, while the page content slides up.
+// Its items slide in from the left out of a blur one after another, the same entrance as the
+// page content (which slides up), the first at the same moment as the content. Arriving through the modal, the page content is simply
+// there, so the items slide in from the left one after another once the visitor starts
+// scrolling the page instead (and not before the modal's morph has revealed it).
 const slideEase = [0.22, 1, 0.36, 1] as const;
 
 export default function PageToc({ items }: { items: TocItem[] }) {
     const [active, setActive] = useState(items[0]?.id);
     const [shown, setShown] = useState(false);
+    // Decided once, when the page mounts (as components/page-enter.tsx does)
+    const [underModal] = useState(isPageCovered);
     // Reduced motion: the items are simply there from the start
     const reduceMotion = useReducedMotion();
     const noModal = useNoModal();
@@ -83,13 +87,16 @@ export default function PageToc({ items }: { items: TocItem[] }) {
         </a>
     );
 
-    // "No modal mode": shown in place from the first paint, no animation
-    if (noModal) {
+    // "No modal mode" (or any direct visit): the items slide in one after another, the
+    // first with the page content
+    if (noModal || !underModal) {
         return (
             <nav aria-label="On this page">
                 <ul className="flex flex-col gap-2">
-                    {items.map(({ id, label }) => (
-                        <li key={id}>{link(id, label)}</li>
+                    {items.map(({ id, label }, i) => (
+                        <li key={id}>
+                            <Enter order={i} from="left">{link(id, label)}</Enter>
+                        </li>
                     ))}
                 </ul>
             </nav>
@@ -102,8 +109,8 @@ export default function PageToc({ items }: { items: TocItem[] }) {
                 {items.map(({ id, label }, i) => (
                     <motion.li
                         key={id}
-                        initial={reduceMotion ? false : { opacity: 0, y: 14 }}
-                        animate={shown || reduceMotion ? { opacity: 1, y: 0 } : undefined}
+                        initial={reduceMotion ? false : { opacity: 0, x: -32, filter: "blur(12px)" }}
+                        animate={shown || reduceMotion ? { opacity: 1, x: 0, filter: "blur(0px)" } : undefined}
                         transition={{ duration: 0.6, ease: slideEase, delay: i * 0.06 }}
                         // Not clickable while still hidden
                         className={shown || reduceMotion ? "" : "pointer-events-none"}

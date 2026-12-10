@@ -9,6 +9,8 @@
   @font-face { font-family: "PN"; font-weight: 300; src: local("Proxima Nova Light"), local("ProximaNova-Light"); }
   html, body { margin: 0; height: 100%; background: #fff; }
   body { display: grid; place-items: center; overflow: hidden; }
+  body.checker { background: repeating-conic-gradient(#ddd 0 25%, #fff 0 50%) 0 0 / 32px 32px; }
+  body.dark { background: #121212; }
   canvas { display: block; width: min(100vw, calc(100vh * 1920 / 1382)); height: auto; aspect-ratio: 1920 / 1382; }
   body.still canvas { width: 1920px; }
 </style>
@@ -16,12 +18,24 @@
 <body>
 <canvas id="c" width="1920" height="1382"></canvas>
 <script>
-/* Frame "cardio" (Figma 420:16683) — 1920 × 1382 */
+/* Frame "cardio" (Figma 420:16683) — 1920 × 1382, drawn on a transparent canvas so the video
+ * sits on any page colour.
+ *
+ *   cardio.html          → plays; click to replay. Add ?bg=checker / ?bg=dark for the backdrop
+ *   cardio.html?t=2.5    → one still at that time
+ *   cardio.html?render   → no playback; window.capture(t) returns one frame as a transparent PNG
+ *   …&width=1600         → draws at that width instead of 1920 (used by export.mjs)
+ *   …&theme=dark         → colours for the site's dark mode (tile #181818): lighter track, light
+ *                          timer text, darker and more saturated sound waves
+ *                          (exported as cardio-dark.webm / .mov)
+ */
 const W = 1920, H = 1382;
+const FPS = 30, FRAMES = 165;
 const CX = 960.01, CY = 691.29;           // ring centre
 const R = 297.1, STROKE = 87.78;          // ring centre-line radius / thickness
 const LANDED = 28 * 60 + 5;               // timer lands on 28:05
 const END = LANDED / (45 * 60) * Math.PI * 2;   // ring angle for 28:05 of 45:00 (≈224.7°)
+const DARK = new URLSearchParams(location.search).get("theme") === "dark";
 const FONT = '"PN", "Proxima Nova", "Montserrat", "Helvetica Neue", Arial, sans-serif';
 
 const cvs = document.getElementById("c");
@@ -72,10 +86,15 @@ function amp(i, t) {
   return clamp(v * 0.85 + 0.15 + jitter * v);
 }
 
+// Dark mode: same hues, more saturated (each channel pushed away from the colour's grey by
+// WAVE_SAT) and darker (WAVE_DIM), so they read as colour rather than glow on the dark tile
+const WAVE_SAT = DARK ? 2.4 : 1, WAVE_DIM = DARK ? 0.45 : 1;
 function barColor(i) {
   const p = i / BARS * PALETTE.length;
   const k = Math.floor(p), f = p - k;
-  return mix(PALETTE[k % PALETTE.length], PALETTE[(k + 1) % PALETTE.length], f);
+  const c = mix(PALETTE[k % PALETTE.length], PALETTE[(k + 1) % PALETTE.length], f);
+  const grey = (c[0] + c[1] + c[2]) / 3;
+  return c.map(v => Math.round(clamp(grey + (v - grey) * WAVE_SAT, 0, 255) * WAVE_DIM));
 }
 
 function drawWave(t) {
@@ -128,7 +147,9 @@ function drawRing(t) {
   ctx.beginPath();
   ctx.arc(0, 0, R, 0, Math.PI * 2);
   ctx.lineWidth = STROKE;
-  ctx.strokeStyle = "rgba(0,0,0,0.08)";            // softer grey track
+  // empty track: a step off the backdrop, darker than white in light mode (8% black, made
+  // solid) and the same step lighter than the dark tile (#181818) in dark mode
+  ctx.strokeStyle = DARK ? "#2c2c2c" : "#ebebeb";
   ctx.stroke();
   ctx.restore();
 
@@ -188,7 +209,8 @@ function drawText(t) {
   if (rs <= 0) return;
   const bigFont = `700 88.881px ${FONT}`;
   const smallFont = `300 44.546px ${FONT}`;
-  const BIG_COLOR = "#2A3340", SMALL_COLOR = "#7A828C";   // soft slate instead of pure black
+  const BIG_COLOR = DARK ? "#ECEEF1" : "#2A3340";       // soft slate instead of pure black; near-white in dark mode
+  const SMALL_COLOR = DARK ? "#9AA2AC" : "#7A828C";
   ctx.save();
   ctx.textBaseline = "alphabetic";
 
@@ -243,11 +265,17 @@ function drawText(t) {
   ctx.restore();
 }
 
+const q = new URLSearchParams(location.search);
+const OUT_W = Number(q.get("width")) || W;
+const OUT_H = Math.round(OUT_W * H / W / 2) * 2;
+cvs.width = OUT_W;
+cvs.height = OUT_H;
+
 function render(t) {
   ctx.setTransform(1, 0, 0, 1, 0, 0);
-  ctx.fillStyle = "#fff";
-  ctx.fillRect(0, 0, W, H);
-  // shrink the whole composition inside the white canvas
+  ctx.clearRect(0, 0, OUT_W, OUT_H);
+  ctx.scale(OUT_W / W, OUT_W / W);   // everything below is laid out in 1920 × 1382 px
+  // shrink the whole composition inside the canvas
   ctx.translate(CX, CY); ctx.scale(SCALE, SCALE); ctx.translate(-CX, -CY);
   drawWave(t);
   drawRing(t);
@@ -255,10 +283,16 @@ function render(t) {
 }
 
 // ---------- playback ----------
-// ?t=2.5  → render a single still at that time (used for video export)
+// ?t=2.5  → render a single still at that time
 // otherwise play, hold, and replay on click.
-const q = new URLSearchParams(location.search);
+if (q.get("bg") || DARK) document.body.classList.add(q.get("bg") || "dark");
+window.anim = { FPS, FRAMES, DURATION, OUT_W, OUT_H, ready: false };
 document.fonts.load(`700 40px ${FONT}`).then(() => document.fonts.load(`300 40px ${FONT}`)).finally(() => {
+  window.anim.ready = true;
+  if (q.has("render")) {
+    window.capture = t => { render(t); return cvs.toDataURL("image/png"); };
+    return;
+  }
   if (q.has("t")) {
     document.body.classList.add("still");
     render(parseFloat(q.get("t")));

@@ -44,7 +44,7 @@ export default function Rules() {
                   <ProjectIntro p={project} />
                   <div className="mb-15"></div>
 
-                  <div className="px-8 py-6 border-1 rounded-xl flex gap-x-6 items-center">
+                  <div className="px-8 py-6 bg-[var(--banner-bg)] rounded-xl flex gap-x-6 items-center">
                       <Info className="w-5 h-5 text-[var(--colour-bodytext)] flex-shrink-0" />
                       <p className="text-sm text-[var(--colour-bodytext)] leading-loose"><Hyperlink textSize="text-sm" link="https://www.samsungknox.com/en/solutions/it-solutions/knox-manage" target="_blank" text="Knox Manage"/> is Samsung's B2B device management solution that allows IT admins to remotely control corporate devices.</p>
                   </div>
@@ -68,7 +68,7 @@ export default function Rules() {
                 {/* <p className="text-2xl text-[var(--colour-bodytext)] leading-loose font-normal tracking-tight" id="problem">Problem</p> */}
                 <p className="text-3xl text-[var(--colour-bodytext)] leading-12 font-normal tracking-tight" id="problem">Current device management practices are applied statically, lacking the ability to adapt to different contexts.</p>
                 <div className="mb-8"></div>
-                <div className="px-8 py-6 border-1 rounded-xl flex gap-x-6 items-center">
+                <div className="px-8 py-6 bg-[var(--banner-bg)] rounded-xl flex gap-x-6 items-center">
                     <Info className="w-5 h-5 text-[var(--colour-bodytext)] flex-shrink-0" />
                     <p className="text-sm text-[var(--colour-bodytext)] leading-loose">When a setting is applied to a group of devices, it remains continuously active, forcing IT admins to manually adjust when circumstances change, increasing their workload.</p>
                 </div>
@@ -117,7 +117,7 @@ export default function Rules() {
                 </div>
                 <div className="mb-4"></div>
                 <div className="bg-[var(--container-bg)] flex justify-center items-center">
-                    <LazyVideo src="/rules/geofence.mp4" aria-label="knox manage geofence" className="w-3/4" />
+                    <LazyVideo src="/rules/geofence.webm" aria-label="knox manage geofence" className="w-3/4" />
                 </div>
 
                 <div className="mb-14"></div>
@@ -209,7 +209,7 @@ export default function Rules() {
 
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-10 lg:gap-3">
                     <ProjectThumbnail link="knoxagent" name="Samsung Knox AI's interactive widgets" desc="Reusable chassis for Knox Cloud Services' AI assistant" imageSrc="/knoxagent/agent.png" target="_self"/>
-                    <ProjectThumbnail link="organizations" name="Knox Manage's organizations table" desc="Visualizing blast radius across device management levels" videoSrc="/organizations/organizations.mp4" target="_self"/>
+                    <ProjectThumbnail link="organizations" name="Knox Manage's organizations table" desc="Visualizing blast radius across device management levels" videoSrc="/organizations/organizations.webm" target="_self"/>
                     <ProjectThumbnail link="health" name="Samsung Health research initiatives" desc="Supporting a healthy weight journey" imageSrc="/health/health logo.png" target="_self"/>
                 </div>
                 */}

@@ -41,7 +41,7 @@ export default function Organizations() {
                   <ProjectIntro p={project} />
                   <div className="mb-15"></div>
 
-                  <div className="px-8 py-6 border-1 rounded-xl flex gap-x-6 items-center">
+                  <div className="px-8 py-6 bg-[var(--banner-bg)] rounded-xl flex gap-x-6 items-center">
                       <Info className="w-5 h-5 text-[var(--colour-bodytext)] flex-shrink-0" />
                       <p className="text-sm text-[var(--colour-bodytext)] leading-loose"><Hyperlink textSize="text-sm" link="https://www.samsungknox.com/en/solutions/it-solutions/knox-manage" target="_blank" text="Knox Manage"/> is Samsung's B2B device management solution that allows IT admins to remotely control corporate devices.</p>
                   </div>
@@ -67,7 +67,7 @@ export default function Organizations() {
                 <div className="mb-8"></div>
                 
                 {/* <p className="text-sm text-[var(--colour-bodytext)] leading-loose">Due to limited development bandwidth, the inheritance logic among parent-to-child entities needs to be visualized with minimal dev effort - without adding new patterns, animations, or complex interactions.</p> */}
-                <div className="px-8 py-6 border-1 rounded-xl flex gap-x-6 items-center">
+                <div className="px-8 py-6 bg-[var(--banner-bg)] rounded-xl flex gap-x-6 items-center">
                     <Info className="w-5 h-5 text-[var(--colour-bodytext)] flex-shrink-0" />
                     <p className="text-sm text-[var(--colour-bodytext)] leading-loose">When a setting is assigned to a parent organization, it is inherited by all of its child organizations. This setting is not editable in the child organization, and can only be overriden by assigning a new setting to the child organization.</p>
                 </div>
@@ -142,7 +142,7 @@ export default function Organizations() {
 
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-10 lg:gap-3">
                     <ProjectThumbnail link="knoxagent" name="Samsung Knox AI's interactive widgets" desc="Reusable chassis for Knox Cloud Services' AI assistant" imageSrc="/knoxagent/agent.png" target="_self"/>
-                    <ProjectThumbnail link="rules" name="Knox Manage's geofence creation" desc="Enabling geography-based device management" videoSrc="/rules/geofence.mp4" target="_self"/>
+                    <ProjectThumbnail link="rules" name="Knox Manage's geofence creation" desc="Enabling geography-based device management" videoSrc="/rules/geofence.webm" target="_self"/>
                     <ProjectThumbnail link="health" name="Samsung Health research initiatives" desc="Supporting a healthy weight journey" imageSrc="/health/health logo.png" target="_self"/>
                 </div>
                 */}

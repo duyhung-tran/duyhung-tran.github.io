@@ -5,7 +5,7 @@ import LazyVideo from "@/components/lazy-video";
 import MyButton from "@/components/my-button";
 import Nav from "@/components/nav";
 import { ImageZoom } from "@/components/ui/shadcn-io/image-zoom";
-import { SquareArrowOutUpRight, Info, Lightbulb, Target, User, Ruler, ListMusic, Gauge, Hand, Eye, Accessibility, CornerDownRight } from "lucide-react";
+import { SquareArrowOutUpRight, Info, Lightbulb, Target, User, Ruler, ListMusic, Gauge, Hand, Eye, Accessibility, CircleQuestionMark } from "lucide-react";
 // import ProjectThumbnail from "@/components/project-thumbnail-new"; // for the hidden "Other works" section
 import PageToc, { type TocItem } from "@/components/page-toc";
 import ProjectIntro from "@/components/project-intro";
@@ -62,8 +62,8 @@ export default function Cardio() {
 
                 <p className="text-2xl text-[var(--colour-bodytext)] leading-12 font-normal tracking-tight" id="problem">Runners struggle to customize and test a cardio playlist that actually fits their own pace.</p>
                 <div className="mb-8"></div>
-                <div className="px-8 py-6 border-1 rounded-xl flex gap-x-9 items-center">
-                    <CornerDownRight className="w-6 h-6 text-[var(--colour-bodytext)] flex-shrink-0" />
+                <div className="px-8 py-6 bg-[var(--banner-bg)] rounded-xl flex gap-x-9 items-center">
+                    <CircleQuestionMark className="w-6 h-6 text-[var(--colour-bodytext)] flex-shrink-0" />
                     <p className="text-2xl text-[var(--colour-bodytext)] leading-11 font-normal tracking-tight">How might we make sure runners feel informed and confident in customizing & testing their own cardio playlists?</p>
                 </div>
 
@@ -197,12 +197,11 @@ export default function Cardio() {
                 <hr className="border-[var(--nav-border)]" />
                 <div className="mb-15"></div>
 
-                <p className="text-3xl text-[var(--colour-bodytext)] leading-loose font-normal tracking-tight" id="solution">
-                    What card.io does
-                </p>
-                <div className="mb-4"></div>
-                <div className="flex flex-col gap-6 lg:gap-0 lg:flex-row p-4 border-1 rounded-xl lg:justify-between lg:items-center">
-                    <p className="text-sm text-[var(--colour-bodytext)] leading-loose">Personalized, colour-coded cardio playlists with real-time support while running.</p>
+                {/* Title with the prototype button on the far right (wraps below on narrow screens) */}
+                <div className="flex flex-wrap gap-x-6 gap-y-4 justify-between items-center">
+                    <p className="text-3xl text-[var(--colour-bodytext)] leading-loose font-normal tracking-tight" id="solution">
+                        What card.io does
+                    </p>
                     <MyButton variant="secondary" icon={SquareArrowOutUpRight} text="View prototype on Figma" link={PROTOTYPE_URL} target="_blank" textSize="text-sm"/>
                 </div>
                 <div className="mb-8"></div>
@@ -413,8 +412,8 @@ export default function Cardio() {
                 <div className="mb-8"></div>
 
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-10 lg:gap-3">
-                    <ProjectThumbnail link="rules" name="Knox Manage's geofence creation" desc="Enabling geography-based device management" videoSrc="/rules/geofence.mp4" target="_self"/>
-                    <ProjectThumbnail link="organizations" name="Knox Manage's organizations table" desc="Visualizing blast radius across device management levels" videoSrc="/organizations/organizations.mp4" target="_self"/>
+                    <ProjectThumbnail link="rules" name="Knox Manage's geofence creation" desc="Enabling geography-based device management" videoSrc="/rules/geofence.webm" target="_self"/>
+                    <ProjectThumbnail link="organizations" name="Knox Manage's organizations table" desc="Visualizing blast radius across device management levels" videoSrc="/organizations/organizations.webm" target="_self"/>
                     <ProjectThumbnail link="knoxagent" name="Samsung Knox AI's interactive widgets" desc="Reusable chassis for Knox Cloud Services' AI assistant" imageSrc="/knoxagent/agent.png" target="_self"/>
                 </div>
                 */}

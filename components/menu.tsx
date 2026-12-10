@@ -3,7 +3,7 @@
 import { useState, useEffect, useRef } from "react";
 import Link from "next/link";
 // import { useMrFork } from "./mr-fork/provider";
-import { Menu as MenuIcon, SquareArrowOutUpRight, /* Utensils, */ X /* , SquareArrowOutUpRight */ } from "lucide-react";
+import { Menu as MenuIcon, /* Utensils, */ X /* , SquareArrowOutUpRight */ } from "lucide-react";
 // import { setNoModal, useNoModal } from "@/lib/modal-setting"; // for the hidden No modal mode switch
 import { setDarkMode, useDarkMode } from "@/lib/theme-setting";
 
@@ -75,7 +75,7 @@ export default function Menu() {
                         />
                     </button>
                     <div className="mb-1"></div> */}
-                    <a
+                    {/* <a
                         href="/resume.pdf"
                         target="_blank"
                         rel="noopener noreferrer"
@@ -84,6 +84,7 @@ export default function Menu() {
                         <span>Résumé</span>
                         <SquareArrowOutUpRight className="size-3.5" aria-hidden="true"/>
                     </a>
+                    <div className="mb-1"></div> */}
                    
                     {/* No modal mode switch: hidden, the mode is always on (lib/modal-setting.ts)
                     <hr className="my-1 border-[var(--nav-border)]" />
@@ -114,13 +115,15 @@ export default function Menu() {
                             />
                         </span>
                     </button> */}
-                    {/* <button
+                    {/* Divider: the page links above, the setting below */}
+                    <hr className="my-1 border-[var(--nav-border)]" />
+                    <button
                         type="button"
                         role="switch"
                         aria-checked={darkMode}
                         onClick={() => setDarkMode(!darkMode)}
-                        // One line of text, so py-5 (like the page links) to match the rows above
-                        className="flex w-70 items-center justify-between gap-3 px-4 py-5 text-xs text-left text-[var(--colour-bodytext)] hover:bg-[var(--nav-border)] cursor-pointer"
+                        // Styled like the page links above (same padding and hover), so it's the same height
+                        className="flex w-70 justify-between items-center gap-3 px-4 py-4 text-xs text-left text-[var(--colour-bodytext)] hover:bg-[var(--nav-border)] cursor-pointer"
                     >
                         <span>Dark mode</span>
                         <span
@@ -135,7 +138,7 @@ export default function Menu() {
                                 }`}
                             />
                         </span>
-                    </button> */}
+                    </button>
                 </div>
             )}
         </div>

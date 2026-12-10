@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Organizations table</title>
+<style>
+  html, body { margin: 0; height: 100%; }
+  body { display: grid; place-items: center; overflow: hidden; background: var(--bg, #fff); }
+  body.checker { background: repeating-conic-gradient(#ddd 0 25%, #fff 0 50%) 0 0 / 32px 32px; }
+  body.dark { background: #121212; }
+  canvas { width: min(100vw, calc(100vh * 1920 / 1382)); aspect-ratio: 1920 / 1382; display: block; }
+</style>
+</head>
+<body>
+<canvas id="c" width="1920" height="1382"></canvas>
+<script>
+/* Knox Manage organizations table, remade without a background so it sits on any page colour.
+ *
+ * A remake of public/organizations/organizations.mp4 (3.03 s, 30 fps, 1920 × 1382 on white): three
+ * still states of the table with hard cuts, looping. Each PNG (animations/organizations/) is drawn at
+ * 1:1, at the position measured from that video.
+ *
+ *   organizations.html          → plays on a loop. Add ?bg=checker / ?bg=dark / ?bg=white for the backdrop
+ *   organizations.html?render   → no playback; window.capture(t) returns one frame as a transparent PNG
+ *   …&width=1600                → draws at that width instead of 1920 (used by export.mjs)
+ */
+const FPS = 30, FRAMES = 91, DURATION = FRAMES / FPS;
+// [first frame, image, left, top] in 1920 × 1382 px; each table is centred on (960, 691)
+const STATES = [
+  [0,  "collapsed",     453, 496],   // root organization open
+  [30, "expanded",      453, 438],   // Vancouver office, KME developers, Seattle office open
+  [61, "expanded-more", 453, 426],   // Data analysts team open
+];
+
+const img = {};
+const loaded = Promise.all(STATES.map(([, name]) => new Promise((res, rej) => {
+  const im = new Image();
+  im.onload = res; im.onerror = rej;
+  im.src = `organizations/${name}.png`;
+  img[name] = im;
+})));
+
+const QS = new URLSearchParams(location.search);
+const OUT_W = Number(QS.get("width")) || 1920;
+const OUT_H = Math.round(OUT_W * 1382 / 1920 / 2) * 2;
+const S = OUT_W / 1920;
+const canvas = document.getElementById("c");
+canvas.width = OUT_W;
+canvas.height = OUT_H;
+const ctx = canvas.getContext("2d");
+ctx.imageSmoothingQuality = "high";
+
+function draw(f) {
+  ctx.setTransform(1, 0, 0, 1, 0, 0);
+  ctx.clearRect(0, 0, OUT_W, OUT_H);
+  ctx.setTransform(S, 0, 0, S, 0, 0);
+  const [, name, x, y] = STATES.findLast(s => s[0] <= Math.floor(f + 1e-6));
+  ctx.drawImage(img[name], x, y);
+}
+
+if (QS.get("bg")) document.body.classList.add(QS.get("bg"));
+window.anim = { FPS, FRAMES, DURATION, OUT_W, OUT_H, ready: false };
+loaded.then(() => {
+  window.anim.ready = true;
+  if (QS.has("render")) {
+    window.capture = t => { draw(t * FPS); return ctx.canvas.toDataURL("image/png"); };
+    return;
+  }
+  const start = performance.now();
+  const loop = now => { draw(((now - start) / 1000 % DURATION) * FPS); requestAnimationFrame(loop); };
+  requestAnimationFrame(loop);
+});
+</script>
+</body>
+</html>

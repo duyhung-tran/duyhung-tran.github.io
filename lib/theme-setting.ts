@@ -1,26 +1,30 @@
 "use client"
 
 import { useSyncExternalStore } from "react";
+import { THEME_CLASS as CLASS, THEME_KEY as KEY } from "./theme-init";
 
 // The "Dark mode" switch in the menu (components/menu.tsx). On, the `dark` class on <html>
-// swaps the site's colour variables for their dark values (app/globals.css). The site always
-// opens light, whatever the visitor's system setting or earlier choice: the switch lasts while
-// they move between pages, and a reload or new visit starts light again.
+// swaps the site's colour variables for their dark values (app/globals.css). The choice is
+// saved in localStorage, so it stays the same across pages, reloads and later visits until
+// the visitor flips the switch again. A first visit opens light. THEME_INIT_SCRIPT
+// (lib/theme-init.ts, run in <head> by app/layout.tsx) applies a saved choice before the
+// page paints, so there's no flash of the wrong mode.
 
-const CLASS = "dark";
 const EVENT = "theme-change";
 
-let dark = false;
-
-function apply() {
-    document.documentElement.classList.toggle(CLASS, dark);
-    // Native controls and scrollbars match
-    document.documentElement.style.colorScheme = dark ? "dark" : "light";
+function isDark() {
+    return document.documentElement.classList.contains(CLASS);
 }
 
 export function setDarkMode(next: boolean) {
-    dark = next;
-    apply();
+    document.documentElement.classList.toggle(CLASS, next);
+    // Native controls and scrollbars match
+    document.documentElement.style.colorScheme = next ? "dark" : "light";
+    try {
+        localStorage.setItem(KEY, next ? "dark" : "light");
+    } catch {
+        // Storage blocked (private mode etc.): the switch still works for this visit
+    }
     window.dispatchEvent(new Event(EVENT));
 }
 
@@ -31,7 +35,7 @@ export function useDarkMode() {
             window.addEventListener(EVENT, notify);
             return () => window.removeEventListener(EVENT, notify);
         },
-        () => dark,
+        isDark,
         () => false,
     );
 }

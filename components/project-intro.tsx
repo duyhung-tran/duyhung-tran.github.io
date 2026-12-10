@@ -25,7 +25,7 @@ export default function ProjectIntro({ p }: { p: ProjectOverview }) {
             {p.overview && (
                 <>
                     <div className="mb-10"></div>
-                    <div data-morph-target="overview" className="grid grid-cols-[auto_auto] justify-start gap-x-32 gap-y-4">
+                    <div data-morph-target="overview" className="grid grid-cols-[auto_auto] justify-start gap-x-16 md:gap-x-40 gap-y-4">
                         <div>
                             <p className={labelClass}>{p.overview.companyLabel ?? "Company"}</p>
                             <p className={valueClass}>{p.overview.company}</p>
