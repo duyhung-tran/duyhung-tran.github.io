@@ -3,15 +3,15 @@
 import { useState, useEffect, useRef } from "react";
 import Link from "next/link";
 // import { useMrFork } from "./mr-fork/provider";
-import { Menu as MenuIcon, /* Utensils, */ X /* , SquareArrowOutUpRight */ } from "lucide-react";
+import { Menu as MenuIcon, /* Utensils, */ X, SquareArrowOutUpRight } from "lucide-react";
 // import { setNoModal, useNoModal } from "@/lib/modal-setting"; // for the hidden No modal mode switch
-import { setDarkMode, useDarkMode } from "@/lib/theme-setting";
+// import { setDarkMode, useDarkMode } from "@/lib/theme-setting"; // for the hidden Dark mode switch
 
 export default function Menu() {
     const [openMenu, setOpenMenu] = useState(false);
     const menuRef = useRef<HTMLDivElement>(null);
     // const noModal = useNoModal();
-    const darkMode = useDarkMode();
+    // const darkMode = useDarkMode();
     // const mrFork = useMrFork();
 
     useEffect(() => {
@@ -58,7 +58,7 @@ export default function Menu() {
                     {/* <a href="/testimonials" className="mb-1 block w-70 px-4 py-5 text-xs text-[var(--colour-bodytext)] hover:bg-[var(--nav-border)]">
                         Testimonials
                     </a>
-                    <div className="mb-1"></div> */}
+                    <div className="mb-1"></div>
                     {/* <button
                         type="button"
                         onClick={() => {
@@ -75,7 +75,7 @@ export default function Menu() {
                         />
                     </button>
                     <div className="mb-1"></div> */}
-                    {/* <a
+                    <a
                         href="/resume.pdf"
                         target="_blank"
                         rel="noopener noreferrer"
@@ -84,7 +84,7 @@ export default function Menu() {
                         <span>Résumé</span>
                         <SquareArrowOutUpRight className="size-3.5" aria-hidden="true"/>
                     </a>
-                    <div className="mb-1"></div> */}
+                    <div className="mb-1"></div>
                    
                     {/* No modal mode switch: hidden, the mode is always on (lib/modal-setting.ts)
                     <hr className="my-1 border-[var(--nav-border)]" />
@@ -115,7 +115,7 @@ export default function Menu() {
                             />
                         </span>
                     </button> */}
-                    {/* Divider: the page links above, the setting below */}
+                    {/* Dark mode switch: hidden, the site is always light (lib/theme-init.ts)
                     <hr className="my-1 border-[var(--nav-border)]" />
                     <button
                         type="button"
@@ -138,7 +138,7 @@ export default function Menu() {
                                 }`}
                             />
                         </span>
-                    </button>
+                    </button> */}
                 </div>
             )}
         </div>
