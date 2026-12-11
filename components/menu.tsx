@@ -84,7 +84,7 @@ export default function Menu() {
                         <span>Résumé</span>
                         <SquareArrowOutUpRight className="size-3.5" aria-hidden="true"/>
                     </a>
-                    <div className="mb-1"></div>
+                    {/* <div className="mb-1"></div> */}
                    
                     {/* No modal mode switch: hidden, the mode is always on (lib/modal-setting.ts)
                     <hr className="my-1 border-[var(--nav-border)]" />
