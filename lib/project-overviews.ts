@@ -68,7 +68,7 @@ export const archiveOverviews: ProjectOverview[] = [
 
 // Home page projects, in display order. "View project" opens each case study page.
 export const homeOverviews: ProjectOverview[] = [
-    { slug: "rules", title: "Control devices based on locations", summary: "Samsung Knox Manage", videoSrc: "/rules/geofence.webm", link: "/rules", coverMedia: true,
+    { slug: "rules", title: "Control devices based on locations", summary: "Samsung Knox Manage", videoSrc: "/rules/geofence.mp4", link: "/rules", coverMedia: true,
       secondary: { label: "Documentation", link: "https://docs.samsungknox.com/admin/knox-manage/new-console/manage-rules/create-rules/" },
       gallery: [
         //   { src: "/rules/addgeofence-wide.png", kind: "image", alt: "Geofence in Knox Manage" },
