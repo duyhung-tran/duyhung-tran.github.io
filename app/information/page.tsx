@@ -5,7 +5,7 @@ import Hyperlink from "@/components/hyperlink";
 import Nav from "@/components/nav";
 import Enter from "@/components/enter";
 
-export default function About() {
+export default function Information() {
     return (
         <div className="w-full p-10">
             {/* The nav stays still; the content below slides up out of a blur */}

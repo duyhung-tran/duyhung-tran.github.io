@@ -26,7 +26,7 @@ export default function ShortProjectPage({ slug, notice }: { slug: string; notic
             <div className="grid *:grid-cols-1 lg:gap-x-10 lg:grid-cols-[1fr_5fr] 2xl:grid-cols-[0.75fr_5fr]">
                 <div className="hidden lg:block" />
 
-                <div className="mt-15 lg:mt-10 pr-0 lg:pr-32">
+                <div className="mt-15 lg:mt-10 pr-0 lg:pr-48">
                     <PageEnter>
                         <ProjectIntro p={project} />
                         <div className="mb-15"></div>

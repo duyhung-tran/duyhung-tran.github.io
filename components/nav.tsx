@@ -1,7 +1,7 @@
 "use client"
 
 import { useState, useEffect } from "react";
-import Menu from "./menu";
+// import Menu from "./menu"; // menu swapped for the Info button below
 // import MrForkToggle from "./mr-fork/toggle-button"; // for the hidden Mr. Fork button
 import Image from "next/image";
 import Link from "next/link";
@@ -74,9 +74,12 @@ export default function Nav(props: Props) {
             </div>
             )}
         </div>
-        <div className="fixed top-10 right-10 z-100 lg:static flex gap-x-3 items-center bg-[var(--container-bg)] lg:bg-transparent border-1 lg:border-0">
+        <div className="flex gap-x-3 items-center">
             {/* {props.mrFork && <MrForkToggle />} */}
-            <Menu />
+            {/* <Menu /> */}
+            <div className="h-[54px] flex items-center">
+                <Hyperlink textSize="text-sm" link="/information" text="Information" />
+            </div>
         </div>
     </div>
   );

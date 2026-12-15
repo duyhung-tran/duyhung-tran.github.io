@@ -48,7 +48,7 @@ export default function Menu() {
                     <Link href="/" onClick={() => setOpenMenu(false)} className="mb-1 block w-70 px-4 py-4 text-xs text-[var(--colour-bodytext)] hover:bg-[var(--nav-border)]">
                         Home
                     </Link>
-                    <Link href="/about" onClick={() => setOpenMenu(false)} className="mb-1 block w-70 px-4 py-4 text-xs text-[var(--colour-bodytext)] hover:bg-[var(--nav-border)]">
+                    <Link href="/information" onClick={() => setOpenMenu(false)} className="mb-1 block w-70 px-4 py-4 text-xs text-[var(--colour-bodytext)] hover:bg-[var(--nav-border)]">
                         About
                     </Link>
                     <Link href="/archive" onClick={() => setOpenMenu(false)} className="mb-1 block w-70 px-4 py-4 text-xs text-[var(--colour-bodytext)] hover:bg-[var(--nav-border)]">

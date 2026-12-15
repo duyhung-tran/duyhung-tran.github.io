@@ -38,7 +38,7 @@ export default function Rules() {
                 </div>
             </div>
 
-            <div className="mt-15 lg:mt-10 pr-0 lg:pr-32">
+            <div className="mt-15 lg:mt-10 pr-0 lg:pr-48">
                 {/* Same content as the project modal, which morphs into it when opened from the scroll ring */}
                 <PageEnter>
                   <ProjectIntro p={project} />
