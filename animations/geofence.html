@@ -105,11 +105,12 @@ const T = {
 
 // Shapes that aren't images: the blue outline of the selected card, and the pin / radius anchors
 const BLUE = "#0381fe";
-const CARD_BODY = { x: 0, y: 0, w: 387, h: 117, r: 20 };     // the card's white body inside its PNG (cropped tight, no shadow)
+const CARD_BODY = { x: 20, y: 20, w: 387, h: 117, r: 20 };   // the card's white body inside its PNG (20 px of soft shadow all round)
 const PIN_TIP = { x: 959, y: 726, ax: 41, ay: 77 };          // where the pin's tip lands, and the tip in pin.png
 const RADIUS_CENTRE = { x: 959.5, y: 708.5 };
-// The panels were re-exported without shadow, so their PNGs are cropped tight; these nudge
-// each one (px, in the PNG) so its content sits exactly where the shadowed export had it
+// The cards and panels are exported with a soft shadow: even padding round the white body (20 px
+// on the cards, 28 px on the panels), so drawing them from their centre keeps the body where it was. These nudge
+// each panel (px, in the PNG) so its content sits exactly where the original video had it
 const NUDGE = { big: [0, -0.03], config1: [-0.15, -0.15], config2: [-0.26, 0.21] };
 
 const files = {

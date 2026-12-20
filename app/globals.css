@@ -59,6 +59,10 @@
   --dot-active: #505050;
 }
 
+/* The nav's Dark / Light link (components/nav.tsx): both are rendered, the class on <html> picks one */
+html:not(.dark) .theme-when-dark,
+html.dark .theme-when-light { display: none; }
+
 /* Dark mode: the menu's switch (lib/theme-setting.ts) puts .dark on <html> */
 html.dark {
   --colour-bodytext: #d4d4d4;

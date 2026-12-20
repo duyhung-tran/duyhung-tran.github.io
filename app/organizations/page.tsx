@@ -7,6 +7,7 @@ import { PageEndRing } from "@/components/scroll-ring";
 import { Info, Lightbulb, Puzzle } from "lucide-react";
 // import ProjectThumbnail from "@/components/project-thumbnail-new"; // for the hidden "Other works" section
 import PageToc, { type TocItem } from "@/components/page-toc";
+import ThemeLink from "@/components/theme-link";
 import ProjectIntro from "@/components/project-intro";
 import PageEnter from "@/components/page-enter";
 import { homeOverviews } from "@/lib/project-overviews";
@@ -29,10 +30,17 @@ export default function Organizations() {
         <Nav variant="others" hideName backLink />
 
         <div className="grid *:grid-cols-1 lg:gap-x-10 lg:grid-cols-[1fr_5fr] 2xl:grid-cols-[0.75fr_5fr]">
-            <div className="hidden lg:block">
+            <div className="hidden lg:flex lg:flex-col">
                 {/* Lines up with the title and stays put while the page scrolls */}
                 <div className="sticky top-[166px] mt-[72px]">
                     <PageToc items={toc} />
+                </div>
+                {/* Dark / Light switch: held at the bottom of the window while the page scrolls,
+                    and settles at the end of this column when the page runs out. Mirrors the nav
+                    (40px from the edge, centred in a 54px row), so it sits as far from the bottom
+                    as Information does from the top */}
+                <div className="sticky bottom-10 mt-auto h-[54px] flex items-center">
+                    <ThemeLink />
                 </div>
             </div>
             <div className="mt-15 lg:mt-10 pr-0 lg:pr-48">
@@ -142,7 +150,7 @@ export default function Organizations() {
 
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-10 lg:gap-3">
                     <ProjectThumbnail link="knoxagent" name="Samsung Knox AI's interactive widgets" desc="Reusable chassis for Knox Cloud Services' AI assistant" imageSrc="/knoxagent/agent.png" target="_self"/>
-                    <ProjectThumbnail link="rules" name="Knox Manage's geofence creation" desc="Enabling geography-based device management" videoSrc="/rules/geofence.mp4" target="_self"/>
+                    <ProjectThumbnail link="rules" name="Knox Manage's geofence creation" desc="Enabling geography-based device management" videoSrc="/rules/geofence.webm" target="_self"/>
                     <ProjectThumbnail link="health" name="Samsung Health research initiatives" desc="Supporting a healthy weight journey" imageSrc="/health/health logo.png" target="_self"/>
                 </div>
                 */}

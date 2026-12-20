@@ -5,8 +5,9 @@ import { useState, useEffect } from "react";
 // import MrForkToggle from "./mr-fork/toggle-button"; // for the hidden Mr. Fork button
 import Image from "next/image";
 import Link from "next/link";
-import { Undo2 } from "lucide-react";
+import { Undo2, User } from "lucide-react";
 import Hyperlink from "./hyperlink";
+import ThemeLink from "./theme-link";
 
 interface Props {
   variant: string;
@@ -16,6 +17,8 @@ interface Props {
   hideName?: boolean;
   // Show a "Back" link to the homepage in place of the photo (project pages)
   backLink?: boolean;
+  // Show the Dark / Light switch next to Information (home and information pages)
+  themeToggle?: boolean;
 }
 
 export default function Nav(props: Props) {
@@ -38,7 +41,7 @@ export default function Nav(props: Props) {
 
   return (
     <div
-      className={`w-full flex items-center justify-between z-50 bg-[var(--colour-background)] ${
+      className={`w-full flex items-center justify-between gap-x-4 z-50 bg-[var(--colour-background)] ${
         isHome ? "" : "lg:sticky lg:top-10 transition-all duration-300"
       }`}
     >
@@ -77,8 +80,9 @@ export default function Nav(props: Props) {
         <div className="flex gap-x-3 items-center">
             {/* {props.mrFork && <MrForkToggle />} */}
             {/* <Menu /> */}
-            <div className="h-[54px] flex items-center">
-                <Hyperlink textSize="text-sm" link="/information" text="Information" />
+            <div className="h-[54px] flex items-center gap-x-5 sm:gap-x-8">
+                {props.themeToggle && <ThemeLink />}
+                <Hyperlink textSize="text-sm" link="/information" text="Information" variant="icon" icon={User} />
             </div>
         </div>
     </div>

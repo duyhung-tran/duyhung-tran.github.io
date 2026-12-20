@@ -30,7 +30,7 @@ export default function Home2() {
     <div className="flex items-center justify-center" id="top">
         <div className="w-full p-10">
           {/* The nav (photo, name, menu) stays still; only the content below it enters */}
-          <Nav variant="home" mrFork />
+          <Nav variant="home" mrFork themeToggle />
 
           <div className="mb-10"></div>
 

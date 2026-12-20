@@ -9,7 +9,7 @@ export default function Information() {
     return (
         <div className="w-full p-10">
             {/* The nav stays still; the content below slides up out of a blur */}
-            <Nav variant="others" mrFork />
+            <Nav variant="others" mrFork themeToggle />
             <div className="mb-20"></div>
 
             <div className="grid grid-cols-1 lg:grid-cols-2 w-full">
