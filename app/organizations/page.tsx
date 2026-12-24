@@ -7,7 +7,7 @@ import { PageEndRing } from "@/components/scroll-ring";
 import { Info, Lightbulb, Puzzle } from "lucide-react";
 // import ProjectThumbnail from "@/components/project-thumbnail-new"; // for the hidden "Other works" section
 import PageToc, { type TocItem } from "@/components/page-toc";
-import ThemeLink from "@/components/theme-link";
+import ThemeToggle from "@/components/theme-toggle";
 import ProjectIntro from "@/components/project-intro";
 import PageEnter from "@/components/page-enter";
 import { homeOverviews } from "@/lib/project-overviews";
@@ -40,7 +40,7 @@ export default function Organizations() {
                     (40px from the edge, centred in a 54px row), so it sits as far from the bottom
                     as Information does from the top */}
                 <div className="sticky bottom-10 mt-auto h-[54px] flex items-center">
-                    <ThemeLink />
+                    <ThemeToggle />
                 </div>
             </div>
             <div className="mt-15 lg:mt-10 pr-0 lg:pr-48">

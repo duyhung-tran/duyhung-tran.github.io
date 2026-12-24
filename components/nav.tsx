@@ -7,7 +7,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { Undo2, User } from "lucide-react";
 import Hyperlink from "./hyperlink";
-import ThemeLink from "./theme-link";
+import ThemeToggle from "./theme-toggle";
 
 interface Props {
   variant: string;
@@ -81,7 +81,7 @@ export default function Nav(props: Props) {
             {/* {props.mrFork && <MrForkToggle />} */}
             {/* <Menu /> */}
             <div className="h-[54px] flex items-center gap-x-5 sm:gap-x-8">
-                {props.themeToggle && <ThemeLink />}
+                {props.themeToggle && <ThemeToggle />}
                 <Hyperlink textSize="text-sm" link="/information" text="Information" variant="icon" icon={User} />
             </div>
         </div>

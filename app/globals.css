@@ -59,9 +59,13 @@
   --dot-active: #505050;
 }
 
-/* The nav's Dark / Light link (components/nav.tsx): both are rendered, the class on <html> picks one */
+/* The Dark / Light button (components/theme-toggle.tsx): both icons are rendered, the class on <html> picks one */
 html:not(.dark) .theme-when-dark,
 html.dark .theme-when-light { display: none; }
+
+/* Light by default whatever the device is set to; "only" also stops browsers that darken
+   pages by themselves. Dark mode overrides this inline (lib/theme-setting.ts, theme-init.ts) */
+html { color-scheme: only light; }
 
 /* Dark mode: the menu's switch (lib/theme-setting.ts) puts .dark on <html> */
 html.dark {
