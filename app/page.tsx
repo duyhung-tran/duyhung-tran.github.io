@@ -1,5 +1,6 @@
 "use client"
 
+import Image from "next/image";
 import Hyperlink from "@/components/hyperlink";
 import { useLayoutEffect, useState } from "react";
 import ProjectThumbnail from "@/components/project-thumbnail-new";
@@ -35,7 +36,15 @@ export default function Home2() {
           <div className="mb-10"></div>
 
           <Enter order={0}>
-            <p className="text-sm text-[var(--colour-bodytext)] leading-loose">Currently reading tickets at <Hyperlink textSize="text-sm" link="https://research.samsung.com/srca" target="_blank" text="Samsung R&D Institute Canada"/>.</p>
+            <p className="text-sm text-[var(--colour-bodytext)] leading-loose">
+              {/* The extra space before the icon sits on the text, so the icon isn't indented when it wraps to a new line */}
+              <span className="mr-1">Currently reading tickets at</span>{" "}
+              {/* Kept together, so the icon never ends a line without its link */}
+              <span className="whitespace-nowrap">
+                <Image src="/about/samsung-icon.svg" alt="" width={960} height={968} className="inline-block h-4 w-auto mr-[5px] align-[-3px]" />
+                <Hyperlink textSize="text-sm" link="https://research.samsung.com/srca" target="_blank" text="Samsung R&D Institute Canada"/>.
+              </span>
+            </p>
           </Enter>
           <div className="mb-11"></div>
 

@@ -19,11 +19,12 @@ type Props = {
 // Inline text link: body-text colour with a light dotted underline that darkens to the text colour on hover.
 export default function Hyperlink({ link, onClick, text, target, textSize, ...rest }: Props) {
   const Icon = rest.variant === "icon" ? rest.icon : null;
-  const className = `inline-flex items-center gap-1 justify-self-start self-center group leading-normal ${textSize} text-[var(--colour-bodytext)]`;
+  const className = `inline-flex items-center gap-[5px] justify-self-start self-center group leading-normal ${textSize} text-[var(--colour-bodytext)]`;
   const content = (
     <>
-      <span className="underline decoration-dotted decoration-[var(--colour-bodytext-light)] group-hover:decoration-[var(--colour-bodytext)] underline-offset-[3px]">{text}</span>
+      {/* Before the text, with the same gap as the company logos (app/information/page.tsx) */}
       {Icon && <Icon className="size-3.5 shrink-0" strokeWidth={1.5} aria-hidden="true" />}
+      <span className="underline decoration-dotted decoration-[var(--colour-bodytext-light)] group-hover:decoration-[var(--colour-bodytext)] underline-offset-[3px]">{text}</span>
     </>
   );
 

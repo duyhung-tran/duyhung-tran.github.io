@@ -10,11 +10,11 @@ export type TocItem = { id: string; label: string };
 
 // Project page table of contents (Figma: Portfolio 2027, node 478:40109).
 // Sticky in the left column; the section being read is dark, the rest light grey.
-// Its items slide in from the left out of a blur one after another, the same entrance as the
-// page content (which slides up), the first at the same moment as the content. Arriving through the modal, the page content is simply
-// there, so the items slide in from the left one after another once the visitor starts
+// Its items fade in out of a blur one after another, the same entrance as the
+// page content, the first at the same moment as the content. Arriving through the modal, the page content is simply
+// there, so the items blur in one after another once the visitor starts
 // scrolling the page instead (and not before the modal's morph has revealed it).
-const slideEase = [0.22, 1, 0.36, 1] as const;
+const enterEase = [0.22, 1, 0.36, 1] as const;
 
 export default function PageToc({ items }: { items: TocItem[] }) {
     const [active, setActive] = useState(items[0]?.id);
@@ -87,7 +87,7 @@ export default function PageToc({ items }: { items: TocItem[] }) {
         </a>
     );
 
-    // "No modal mode" (or any direct visit): the items slide in one after another, the
+    // "No modal mode" (or any direct visit): the items blur in one after another, the
     // first with the page content
     if (noModal || !underModal) {
         return (
@@ -95,7 +95,7 @@ export default function PageToc({ items }: { items: TocItem[] }) {
                 <ul className="flex flex-col gap-2">
                     {items.map(({ id, label }, i) => (
                         <li key={id}>
-                            <Enter order={i} from="left">{link(id, label)}</Enter>
+                            <Enter order={i}>{link(id, label)}</Enter>
                         </li>
                     ))}
                 </ul>
@@ -109,9 +109,9 @@ export default function PageToc({ items }: { items: TocItem[] }) {
                 {items.map(({ id, label }, i) => (
                     <motion.li
                         key={id}
-                        initial={reduceMotion ? false : { opacity: 0, x: -32, filter: "blur(12px)" }}
-                        animate={shown || reduceMotion ? { opacity: 1, x: 0, filter: "blur(0px)" } : undefined}
-                        transition={{ duration: 0.6, ease: slideEase, delay: i * 0.06 }}
+                        initial={reduceMotion ? false : { opacity: 0, filter: "blur(12px)" }}
+                        animate={shown || reduceMotion ? { opacity: 1, filter: "blur(0px)" } : undefined}
+                        transition={{ duration: 0.6, ease: enterEase, delay: i * 0.06 }}
                         // Not clickable while still hidden
                         className={shown || reduceMotion ? "" : "pointer-events-none"}
                     >

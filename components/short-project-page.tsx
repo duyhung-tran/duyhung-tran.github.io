@@ -13,7 +13,7 @@ const CONTACT_EMAIL = "mailto:d.hungtran12@gmail.com";
 
 // Page for a project whose details can't be shown (AI Assist, Samsung Health): the same
 // text as its overview modal, laid out like the other project pages (title, overview,
-// description, then a banner saying why there's no more) and sliding up the same way, but
+// description, then a banner saying why there's no more) and blurring in the same way, but
 // with no table of contents or images.
 export default function ShortProjectPage({ slug, notice }: { slug: string; notice: string }) {
     const project = homeOverviews.find((p) => p.slug === slug)!;

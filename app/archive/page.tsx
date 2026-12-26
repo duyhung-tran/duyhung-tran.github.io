@@ -17,7 +17,7 @@ export default function Archive() {
 
   return (
     <div className="w-full p-10">
-        {/* The nav stays still; the title and tiles slide up out of a blur */}
+        {/* The nav stays still; the title and tiles fade in out of a blur */}
         <Nav variant="home" />
         <div className="mb-20"></div>
         <Enter order={0}>
