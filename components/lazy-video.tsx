@@ -1,6 +1,6 @@
 "use client"
 
-import { useEffect, useRef, useState, type VideoHTMLAttributes } from "react";
+import { useEffect, useRef, useState, type RefObject, type VideoHTMLAttributes } from "react";
 import { hasSafariVersion, playableSrc, themedSrc, videoAspect, videoPoster } from "@/lib/video-sizes";
 import { useDarkMode } from "@/lib/theme-setting";
 
@@ -8,106 +8,116 @@ import { useDarkMode } from "@/lib/theme-setting";
 // while it's off screen. Autoplaying <video>s otherwise all download in full as soon as
 // the page loads, however far down they are. `eager` loads it straight away (for videos
 // at the top of a page). A transparent video (lib/video-sizes.ts) waits until it's in the
-// browser to pick its file, since Safari needs a different one, and one with a dark-mode
-// version swaps to it while the site is dark, carrying on from the same moment.
+// browser to pick its file, since Safari needs a different one. One with a dark-mode version
+// keeps both files playing in step, one of them invisible, so switching theme only changes
+// which one shows: it's as instant as the rest of the page.
 type Props = Omit<VideoHTMLAttributes<HTMLVideoElement>, "src"> & {
     src: string;
     eager?: boolean;
 };
 
-// One <video> and the file it plays
-type Clip = { id: number; file: string | undefined };
-
 // How far outside the screen a video starts loading
 const NEAR = "400px 0px";
 
+// How often the invisible file is checked against the visible one, in ms
+const SYNC_EVERY = 500;
+
 export default function LazyVideo({ src: lightSrc, eager = false, autoPlay = true, poster, style, ...props }: Props) {
-    const ref = useRef<HTMLVideoElement>(null);
-    const src = themedSrc(lightSrc, useDarkMode());
+    const dark = useDarkMode();
+    const darkSrc = themedSrc(lightSrc, true);
+    const themed = darkSrc !== lightSrc;
+    const showDark = themed && dark;
+
+    const lightRef = useRef<HTMLVideoElement>(null);
+    const darkRef = useRef<HTMLVideoElement>(null);
     const [load, setLoad] = useState(eager);
-    // Which file to play: known straight away, except for a transparent video, whose file
-    // depends on the browser. The id is the <video>'s React key
-    const [shown, setShown] = useState<Clip>({ id: 0, file: hasSafariVersion(src) ? undefined : src });
-    // The other theme's file, loading out of sight after a theme switch. The light and dark
-    // files share one timeline, so once it's on the same frame it takes over unnoticed
-    const [incoming, setIncoming] = useState<Clip | null>(null);
-    useEffect(() => {
-        const file = playableSrc(src);
-        if (file === shown.file) {
-            setIncoming(null);
-        } else if (ref.current && ref.current.readyState >= HTMLMediaElement.HAVE_CURRENT_DATA) {
-            setIncoming({ id: shown.id + 1, file });
-        } else {
-            // Nothing on screen yet to carry on from
-            setIncoming(null);
-            setShown({ id: shown.id, file });
-        }
-    }, [src, shown]);
+    // A transparent video's file depends on the browser, so it's only known after mounting
+    const [mounted, setMounted] = useState(false);
+    useEffect(() => setMounted(true), []);
+    // The other theme's file waits for the visible one, so it doesn't slow it down
+    const [loadOther, setLoadOther] = useState(false);
 
     useEffect(() => {
-        const video = ref.current;
+        const video = lightRef.current;
         if (!video || typeof IntersectionObserver === "undefined") {
             setLoad(true);
             return;
         }
+        // Both files sit in the same box, so watching one is enough
         const observer = new IntersectionObserver(
             ([entry]) => {
-                if (entry.isIntersecting) {
-                    setLoad(true);
-                    if (autoPlay && video.paused) video.play().catch(() => {});
-                } else if (!video.paused) {
-                    video.pause();
+                if (entry.isIntersecting) setLoad(true);
+                for (const v of [lightRef.current, darkRef.current]) {
+                    if (!v) continue;
+                    if (!entry.isIntersecting) v.pause();
+                    else if (autoPlay && v.paused) v.play().catch(() => {});
                 }
             },
             { rootMargin: NEAR },
         );
         observer.observe(video);
         return () => observer.disconnect();
-    }, [autoPlay, shown.id]);
+    }, [autoPlay]);
 
-    const shared = {
-        muted: true,
-        loop: true,
-        playsInline: true,
-        // A still of the first frame fills the box until the video loads
-        poster: poster ?? videoPoster(src),
+    // Keeps the invisible file on the visible one's frame: a jump when it's far off, otherwise
+    // a slight change of speed until it has caught up
+    useEffect(() => {
+        const visible = showDark ? darkRef.current : lightRef.current;
+        const other = showDark ? lightRef.current : darkRef.current;
+        if (!themed || !loadOther || !visible || !other) return;
+        visible.playbackRate = 1;
+        const sync = () => {
+            if (visible.readyState < 2 || other.readyState < 2 || other.seeking) return;
+            if (visible.paused && !other.paused) other.pause();
+            else if (!visible.paused && other.paused) other.play().catch(() => {});
+            const length = visible.duration;
+            let behind = visible.currentTime - other.currentTime;
+            // Either side of the loop point counts as close
+            if (Math.abs(behind) > length / 2) behind -= Math.sign(behind) * length;
+            if (Math.abs(behind) > 0.25 || (visible.paused && behind !== 0)) {
+                other.currentTime = visible.currentTime;
+                other.playbackRate = 1;
+            } else {
+                other.playbackRate = 1 + behind;
+            }
+        };
+        other.addEventListener("loadeddata", sync);
+        const timer = window.setInterval(sync, SYNC_EVERY);
+        return () => {
+            other.removeEventListener("loadeddata", sync);
+            window.clearInterval(timer);
+        };
+    }, [themed, showDark, loadOther]);
+
+    const renderVideo = (src: string, ref: RefObject<HTMLVideoElement | null>, visible: boolean) => {
+        const wanted = load && (visible || loadOther);
+        const file = mounted || !hasSafariVersion(src) ? playableSrc(src) : undefined;
+        // Its final shape from the start, so nothing jumps when it loads
+        const shape = { aspectRatio: videoAspect(src), ...style };
+        return (
+            <video
+                key={src}
+                ref={ref}
+                src={wanted ? file : undefined}
+                preload={wanted && file ? "auto" : "none"}
+                autoPlay={autoPlay}
+                muted
+                loop
+                playsInline
+                // A still of the first frame fills the box until the video loads
+                poster={poster ?? videoPoster(src)}
+                onLoadedData={themed && visible ? () => setLoadOther(true) : undefined}
+                {...(visible ? props : { className: props.className, "aria-hidden": true })}
+                // Not quite 0, which would let the browser stop drawing its frames
+                style={visible ? shape : { ...shape, position: "absolute", opacity: 0.001, pointerEvents: "none" }}
+            />
+        );
     };
-    // Its final shape from the start, so nothing jumps when it loads
-    const shape = { aspectRatio: videoAspect(src), ...style };
 
     return (
         <>
-            <video
-                key={shown.id}
-                ref={ref}
-                src={load ? shown.file : undefined}
-                preload={load && shown.file ? "auto" : "none"}
-                autoPlay={autoPlay}
-                {...shared}
-                style={shape}
-                {...props}
-            />
-            {incoming && (
-                <video
-                    key={incoming.id}
-                    src={incoming.file}
-                    preload="auto"
-                    {...shared}
-                    {...props}
-                    aria-hidden="true"
-                    style={{ ...shape, position: "absolute", opacity: 0, pointerEvents: "none" }}
-                    onLoadedData={(e) => {
-                        const current = ref.current;
-                        if (!current) return;
-                        e.currentTarget.currentTime = current.currentTime;
-                        if (!current.paused) e.currentTarget.play().catch(() => {});
-                    }}
-                    onSeeked={() => {
-                        setShown(incoming);
-                        setIncoming(null);
-                    }}
-                />
-            )}
+            {renderVideo(lightSrc, lightRef, !showDark)}
+            {themed && renderVideo(darkSrc, darkRef, showDark)}
         </>
     );
 }

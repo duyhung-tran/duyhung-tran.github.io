@@ -15,7 +15,7 @@ export default function ThemeToggle() {
             type="button"
             onClick={toggleDarkMode}
             // -mx-2: the icon, not the hover square around it, lines up with what's beside it
-            className="relative -mx-2 size-8 shrink-0 flex items-center justify-center text-[var(--colour-bodytext)] hover:bg-[var(--link-hover-bg)] cursor-pointer transition-colors"
+            className="relative -mx-2 size-8 shrink-0 flex items-center justify-center text-[var(--colour-bodytext)] rounded hover:bg-[var(--link-hover-bg)] cursor-pointer transition-colors"
         >
             <Moon className="theme-when-light size-4" strokeWidth={1.5} aria-hidden="true" />
             <Sun className="theme-when-dark size-4" strokeWidth={1.5} aria-hidden="true" />
