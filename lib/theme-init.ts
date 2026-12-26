@@ -4,5 +4,5 @@
 export const THEME_CLASS = "dark";
 export const THEME_KEY = "theme";
 
-// Runs in <head> before the first paint: applies a saved dark mode choice so there's no flash.
-export const THEME_INIT_SCRIPT = `try{if(localStorage.getItem("${THEME_KEY}")==="dark"){document.documentElement.classList.add("${THEME_CLASS}");document.documentElement.style.colorScheme="dark"}}catch(e){}`;
+// Runs in <head> before the first paint: applies a dark mode choice made earlier in this visit so there's no flash.
+export const THEME_INIT_SCRIPT = `try{if(sessionStorage.getItem("${THEME_KEY}")==="dark"){document.documentElement.classList.add("${THEME_CLASS}");document.documentElement.style.colorScheme="dark"}}catch(e){}`;
