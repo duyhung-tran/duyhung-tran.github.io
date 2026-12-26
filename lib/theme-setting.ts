@@ -1,7 +1,7 @@
 "use client"
 
 import { useSyncExternalStore } from "react";
-import { THEME_CLASS as CLASS, THEME_KEY as KEY } from "./theme-init";
+import { THEME_CLASS as CLASS, THEME_EVENT as EVENT, THEME_KEY as KEY } from "./theme-init";
 
 // The moon / sun button (components/theme-toggle.tsx). On, the `dark` class on <html> swaps
 // the site's colour variables for their dark values (app/globals.css). Every visit opens
@@ -9,8 +9,6 @@ import { THEME_CLASS as CLASS, THEME_KEY as KEY } from "./theme-init";
 // is kept in sessionStorage, so it lasts across pages and reloads in the same tab and is
 // forgotten once the tab closes. THEME_INIT_SCRIPT (lib/theme-init.ts, run in <head> by
 // app/layout.tsx) applies it before the page paints, so there's no flash of the wrong mode.
-
-const EVENT = "theme-change";
 
 function isDark() {
     return document.documentElement.classList.contains(CLASS);
