@@ -125,7 +125,7 @@ export default function Rules() {
                 </div>
                 <div className="mb-4"></div>
                 <div className="bg-[var(--container-bg)] flex justify-center items-center">
-                    <LazyVideo src="/rules/geofence.mp4" aria-label="knox manage geofence" className="w-3/4" />
+                    <LazyVideo src="/rules/geofence.webm" aria-label="knox manage geofence" className="w-3/4" />
                 </div>
 
                 <div className="mb-14"></div>
