@@ -5,7 +5,7 @@ import { useState, useEffect } from "react";
 // import MrForkToggle from "./mr-fork/toggle-button"; // for the hidden Mr. Fork button
 import Image from "next/image";
 import Link from "next/link";
-import { Undo2, User } from "lucide-react";
+import { Undo2 } from "lucide-react";
 import Hyperlink from "./hyperlink";
 import ThemeToggle from "./theme-toggle";
 
@@ -82,7 +82,7 @@ export default function Nav(props: Props) {
             {/* <Menu /> */}
             <div className="h-[54px] flex items-center gap-x-5 sm:gap-x-8">
                 {props.themeToggle && <ThemeToggle />}
-                <Hyperlink textSize="text-sm" link="/information" text="Information" variant="icon" icon={User} />
+                <Hyperlink textSize="text-sm" link="/information" text="Information" />
             </div>
         </div>
     </div>
