@@ -48,7 +48,7 @@ export default function Information() {
                         <CompanyLink className={companyCell} icon="/about/fraser-health-icon.svg" link="https://www.fraserhealth.ca/" text="Fraser Health"/>
                         <p className="text-sm text-[var(--colour-bodytext)] leading-loose whitespace-nowrap">2022-2023</p>
                         <p className="text-sm text-[var(--colour-bodytext)] leading-loose whitespace-nowrap">Visual Designer</p>
-                        <CompanyLink className={companyCell} icon="/about/douglas-icon.svg" link="https://www.douglascollegeroyals.ca/landing/index" text="Douglas College" mono/>
+                        <CompanyLink className={companyCell} icon="/about/douglas-icon.svg" iconDark="/about/douglas-icon-dark.svg" link="https://www.douglascollegeroyals.ca/landing/index" text="Douglas College"/>
                         <p className="text-sm text-[var(--colour-bodytext)] leading-loose whitespace-nowrap">2020-2021</p>
                         <p className="text-sm text-[var(--colour-bodytext)] leading-loose whitespace-nowrap">Visual Designer</p>
                         <CompanyLink className={companyCell} icon="/about/greenwich-icon.svg" link="https://greenwich.edu.vn/en/about-greenwich-vietnam/" text="Greenwich University" mono/>

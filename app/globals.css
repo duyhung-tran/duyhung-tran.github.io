@@ -59,7 +59,8 @@
   --dot-active: #505050;
 }
 
-/* The Dark / Light button (components/theme-toggle.tsx): both icons are rendered, the class on <html> picks one */
+/* The Dark / Light button (components/theme-toggle.tsx) and logos with a dark version
+   (components/company-link.tsx): both icons are rendered, the class on <html> picks one */
 html:not(.dark) .theme-when-dark,
 html.dark .theme-when-light { display: none; }
 
